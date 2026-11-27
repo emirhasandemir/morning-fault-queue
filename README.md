@@ -7,3 +7,13 @@ Strict Pydantic v2 schemas and validation guardrails for triaging driver fault m
 
 ## Change Made to Output
 Added strict field-level constraints (`Field(min_length=1)` for string identifiers/reasoning and `Field(ge=1)` for `priority_rank`) and added a negative unit test in the `__main__` block verifying that a safety-triggered report tagged as `routine` raises a Pydantic `ValidationError`.
+
+## Batch Triage Run (300 Overnight Messages)
+
+### Prompt Used
+> Build a Python script named triage.py in this repository to classify all 300 overnight fault messages from "data/Overnight Fault Message Batch (16 November 2026).csv" (asserting that exactly 300 rows are loaded so any partial read fails immediately) using the Pydantic v2 schemas in models.py and a free model via the OpenRouter API. Load OPENROUTER_API_KEY (or OPENAI_API_KEY) from the local .env file using python-dotenv, and initialize the OpenAI client pointed at https://openrouter.ai. Iterate through all 300 messages and call the model at temperature=0.0 with a strict system prompt implementing these rules: tag as safety_urgent with fix_path stop_driving_and_tow whenever vehicle_alert_code is one of the 6 confirmed safety codes (ABS_w002, BRK_a001, BRK_w003, EPAS_a191, EPAS_w202, ESP_w003) OR when the text describes physical brake, steering, or vehicle control degradation regardless of a calm tone or NONE alert code; keep non-safety loud noises like wiper grinding in routine; and flag truncated or mid-sentence cut-off advisor notes conservatively for human review rather than guessing them as routine. Parse each response into FaultTriageResult to enforce the safety validator, include retry logic with backoff for API rate limits or validation failures, sort the final results with safety_urgent first, save all 300 validated results to data/triaged_fault_queue.json, and run the script to verify the results.
+
+### Execution Summary
+- Verified exact 300-row dataset load from `data/Overnight Fault Message Batch (16 November 2026).csv`.
+- Classified and validated all 300 records through `FaultTriageResult`: **103 `safety_urgent`**, **10 `soon`**, and **187 `routine`**.
+- Saved the prioritized queue (sorted with `safety_urgent` first) to `data/triaged_fault_queue.json`.
