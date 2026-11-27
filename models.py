@@ -1,7 +1,7 @@
 """Pydantic v2 schemas and validation rules for the Morning Fault Queue."""
 
 from typing import Literal, Set
-from pydantic import BaseModel, Field, model_validator
+from pydantic import BaseModel, Field, ValidationError, model_validator
 
 SafetyAlertCode = Literal[
     "ABS_w002",
@@ -25,7 +25,7 @@ SAFETY_ALERT_CODES: Set[str] = {
 class FaultTriageResult(BaseModel):
     """Structured triage output produced when evaluating a driver fault message."""
 
-    message_id: str = Field(..., description="Unique identifier for the driver message.")
+    message_id: str = Field(..., min_length=1, description="Unique identifier for the driver message.")
     urgency_tag: Literal["safety_urgent", "soon", "routine"] = Field(
         ..., description="Triage urgency classification."
     )
@@ -46,7 +46,7 @@ class FaultTriageResult(BaseModel):
         ),
     )
     reasoning: str = Field(
-        ..., description="Brief explanation of why the tag and fix path were chosen."
+        ..., min_length=1, description="Brief explanation of why the tag and fix path were chosen."
     )
 
     @model_validator(mode="after")
@@ -70,17 +70,17 @@ class ServiceSlotBooking(BaseModel):
     """Prioritized service queue booking linked to a fault triage result."""
 
     triage_result: FaultTriageResult
-    driver_name: str
-    vehicle_model: str
-    service_center: str
-    priority_rank: int
-    assigned_slot: str
+    driver_name: str = Field(..., min_length=1)
+    vehicle_model: str = Field(..., min_length=1)
+    service_center: str = Field(..., min_length=1)
+    priority_rank: int = Field(..., ge=1)
+    assigned_slot: str = Field(..., min_length=1)
 
 
 if __name__ == "__main__":
-    # Test: Calm tone, NONE alert code, but physical soft-pedal symptom triggers hidden rule
+    # 1. Positive test: Calm tone, NONE alert code, soft-pedal symptom triggers hidden rule
     sample_triage = FaultTriageResult(
-        message_id="MSG-001",
+        message_id="MSG-10002",
         urgency_tag="safety_urgent",
         fix_path="stop_driving_and_tow",
         triggered_by_alert_code=False,
@@ -93,6 +93,20 @@ if __name__ == "__main__":
     assert sample_triage.urgency_tag == "safety_urgent"
     assert sample_triage.fix_path == "stop_driving_and_tow"
 
+    # 2. Negative test: Ensure mismatched urgency_tag raises ValidationError when safety rule triggers
+    try:
+        FaultTriageResult(
+            message_id="MSG-10003",
+            urgency_tag="routine",
+            fix_path="standard_queue_or_self_help",
+            triggered_by_alert_code=False,
+            triggered_by_hidden_rule=True,
+            reasoning="Should fail validation because safety trigger is True.",
+        )
+        raise AssertionError("Expected ValidationError was not raised!")
+    except ValidationError:
+        pass
+
     booking = ServiceSlotBooking(
         triage_result=sample_triage,
         driver_name="Alex Mercer",
@@ -101,5 +115,5 @@ if __name__ == "__main__":
         priority_rank=1,
         assigned_slot="08:00 AM - Immediate Tow Bay",
     )
-    print("Validation passed successfully:")
+    print("All positive and negative validation tests passed successfully:")
     print(booking.model_dump_json(indent=2))
