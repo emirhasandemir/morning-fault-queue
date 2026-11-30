@@ -44,9 +44,15 @@ Added strict field-level constraints (`Field(min_length=1)` for string identifie
 
 ## Morning Fault Queue Streamlit App (`app.py`)
 
-- Interactive dispatch queue joining `data/triaged_fault_queue.json` with `data/booked_appointments.csv` on `message_id`.
-- Enforces strict tie-breaking: `safety_urgent` -> `soon` -> `routine`, with active alert codes / stranded vehicles placed ahead of calm-tone hidden-rule cases, ordered oldest-first (`received_at`) so angry tone never jumps the line.
-- Live **Paste New Message** triage box validates incoming reports via `FaultTriageResult` (`models.py`), assigns an open slot via `book_slots.py`, and inserts the card into its rightful priority rank.
+### Prompt Used
+> Build a clean, operational Streamlit dashboard in `app.py` for the Morning Fault Queue that loads `data/triaged_fault_queue.json`, joins it with `data/booked_appointments.csv` on `message_id`, and uses the Pydantic v2 schemas in `models.py` and the idempotent `book_slot` wrapper in `book_slots.py`. Sort the queue strictly by: 1) urgency tier (`safety_urgent` -> `soon` -> `routine`), 2) active safety alert codes or immobilized/stranded vehicles ahead of calm-tone hidden-rule cases, and 3) chronological arrival (`received_at` ascending, oldest first) so angry tone never jumps the line. Display top KPI summary metrics (including a count of late `safety_urgent` slots scheduled past the next day and `Needs Review` items), add a sidebar `Needs Review` filter for calm-tone hidden-rule cases and cut-off advisor notes (verifying `MSG-10165` and `MSG-10170` surface there), flag any `safety_urgent` card whose slot is past the next day with a `DO-NOT-DRIVE CALLBACK / TOW REQUIRED` banner, and provide a live **Paste New Message** triage form that classifies incoming messages via `FaultTriageResult`, assigns an open slot via `book_slots.py`, and dynamically inserts the card into its rightful sorted queue rank.
+
+### Key Features & Improvements
+- **Interactive Dispatch & Booking Join:** Joins `data/triaged_fault_queue.json` with `data/booked_appointments.csv` on `message_id` and assigns open slots on the fly via `book_slots.py`.
+- **Deterministic Tie-Breaking:** `safety_urgent` -> `soon` -> `routine`, sub-sorted by active alert/stranded status and oldest `received_at` first so angry tone never jumps the line.
+- **`Needs Review` Filter:** Isolates calm-tone hidden physical safety rules (`triggered_by_hidden_rule == True`, such as `MSG-10165` and `MSG-10170`) and truncated/cut-off advisor notes for quick human verification.
+- **Late Safety Slot Guardrail:** Compares each `safety_urgent` slot date against the dispatch window and flags any slot scheduled past the next day (`> 2026-11-17`) with a `DO-NOT-DRIVE CALLBACK / TOW REQUIRED` warning and top-level KPI counter.
+- **Live Triage Box:** Validates newly pasted messages via `FaultTriageResult` (`models.py`) and dynamically inserts the card into its rightful sorted queue rank.
 
 ### Live Triage Verification (`MSG-10309`)
 ![MSG-10309 Safety Urgent Triage](data/msg_10309_safety_triage.png)

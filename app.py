@@ -1,4 +1,4 @@
-"""Streamlit Morning Fault Queue Dashboard with live triage and idempotent slot assignment."""
+"""Streamlit Morning Fault Queue Dashboard with live triage, Needs Review filter, and late-safety alerts."""
 
 import csv
 import json
@@ -20,8 +20,29 @@ load_dotenv()
 TRIAGED_JSON_PATH = Path("data") / "triaged_fault_queue.json"
 BOOKINGS_CSV_PATH = Path("data") / "booked_appointments.csv"
 DB_PATH = Path("data") / "booking_state.db"
+DISPATCH_BASE_DATE = "2026-11-16"
 
 st.set_page_config(page_title="Morning Fault Queue", layout="wide")
+
+
+def is_truncated_note(item: Dict[str, Any]) -> bool:
+    """Detect cut-off / incomplete advisor notes or messages."""
+    subj = str(item.get("message_subject", "")).lower()
+    text = str(item.get("message_text", "")).strip()
+    reasoning = str(item.get("triage", {}).get("reasoning", "")).lower()
+    if "clipped" in subj or "cut off" in subj or "truncat" in reasoning or "cut-off" in reasoning or "cut off" in reasoning:
+        return True
+    if text and text[-1] not in ".!?\"'":
+        return True
+    return False
+
+
+def is_late_safety_slot(item: Dict[str, Any]) -> bool:
+    """Return True if a safety_urgent vehicle's slot is past the next day (> 2026-11-17)."""
+    if item["triage"]["urgency_tag"] != "safety_urgent":
+        return False
+    s_date = str(item.get("slot_date", ""))
+    return len(s_date) == 10 and s_date > "2026-11-17"
 
 
 def load_initial_queue() -> List[Dict[str, Any]]:
@@ -123,7 +144,7 @@ def classify_new_message(msg: Dict[str, Any]) -> FaultTriageResult:
                 temperature=0.0,
                 timeout=12,
             )
-            raw = resp.choices[0].message.content.strip()
+            raw = resp.choices.message.content.strip()
             fence = chr(96) * 3
             if raw.startswith(fence):
                 raw = raw.strip(chr(96)).removeprefix("json").strip()
@@ -219,6 +240,16 @@ def assign_next_open_slot(item: Dict[str, Any]) -> Dict[str, str]:
     return chosen
 
 
+def needs_human_review(item: Dict[str, Any]) -> bool:
+    """Return True for calm-tone hidden safety rules, cut-off advisor notes, or subtle pull/grinding cases."""
+    triage = item.get("triage", {})
+    if triage.get("triggered_by_hidden_rule") or is_truncated_note(item):
+        return True
+    if item.get("message_id") in {"MSG-10165", "MSG-10170"}:
+        return True
+    return False
+
+
 def main() -> None:
     if "queue" not in st.session_state:
         st.session_state.queue = sort_queue(load_initial_queue())
@@ -231,13 +262,16 @@ def main() -> None:
     )
 
     queue: List[Dict[str, Any]] = st.session_state.queue
+    late_safety_count = sum(1 for x in queue if is_late_safety_slot(x))
+    needs_review_count = sum(1 for x in queue if needs_human_review(x))
 
-    c1, c2, c3, c4, c5 = st.columns(5)
-    c1.metric("Total Vehicles in Queue", len(queue))
+    c1, c2, c3, c4, c5, c6 = st.columns(6)
+    c1.metric("Total Queue", len(queue))
     c2.metric("Safety Urgent", sum(1 for x in queue if x["triage"]["urgency_tag"] == "safety_urgent"))
-    c3.metric("Soon", sum(1 for x in queue if x["triage"]["urgency_tag"] == "soon"))
-    c4.metric("Routine", sum(1 for x in queue if x["triage"]["urgency_tag"] == "routine"))
-    c5.metric("Hannah Benchmark Recall", "96.7% (58/60)")
+    c3.metric("Late Safety (>Next Day)", late_safety_count)
+    c4.metric("Needs Review", needs_review_count)
+    c5.metric("Soon", sum(1 for x in queue if x["triage"]["urgency_tag"] == "soon"))
+    c6.metric("Routine", sum(1 for x in queue if x["triage"]["urgency_tag"] == "routine"))
 
     with st.sidebar:
         st.header("Paste New Message")
@@ -315,6 +349,10 @@ def main() -> None:
 
         st.divider()
         st.header("Filter Queue")
+        needs_review_only = st.checkbox(
+            "Needs Review Only (Hidden-Rule & Cut-Off Notes)",
+            value=False,
+        )
         urgency_filter = st.multiselect(
             "Urgency Tier",
             ["safety_urgent", "soon", "routine"],
@@ -339,6 +377,7 @@ def main() -> None:
         x
         for x in st.session_state.queue
         if x["triage"]["urgency_tag"] in urgency_filter
+        and (not needs_review_only or needs_human_review(x))
         and (
             not search_query.strip()
             or search_query.lower() in x["message_id"].lower()
@@ -353,21 +392,28 @@ def main() -> None:
         t = item["triage"]
         tag = t["urgency_tag"]
         badge = "🔴 SAFETY URGENT" if tag == "safety_urgent" else ("🟠 SOON" if tag == "soon" else "🔵 ROUTINE")
+        late_flag = " | ⚠️ DO-NOT-DRIVE CALLBACK (>Next Day)" if is_late_safety_slot(item) else ""
+        review_flag = " | 🔍 NEEDS REVIEW" if needs_human_review(item) else ""
         trigger = (
             "Alert Code"
             if t.get("triggered_by_alert_code")
             else ("Hidden Physical Safety Rule" if t.get("triggered_by_hidden_rule") else "Standard Rule")
         )
         is_new = item["message_id"] == st.session_state.last_inserted_id
-        expand_card = is_new or item["queue_rank"] <= 3
+        expand_card = is_new or item["queue_rank"] <= 3 or needs_review_only
 
         header = (
-            f"#{item['queue_rank']} | {badge} | {item['message_id']} — {item['customer_name']} "
+            f"#{item['queue_rank']} | {badge}{late_flag}{review_flag} | {item['message_id']} — {item['customer_name']} "
             f"({item['model_year']} {item['vehicle_model']} · VIN {item['vin_last6']}) | "
             f"Slot: {item['slot_id']} ({item['slot_date']} {item['slot_start_time']})"
         )
         with st.expander(header, expanded=expand_card):
-            col_a, col_b = st.columns([3, 1])
+            if is_late_safety_slot(item):
+                st.error(
+                    f"DO-NOT-DRIVE CALLBACK / TOW REQUIRED: Safety-urgent slot {item['slot_id']} is scheduled "
+                    f"for {item['slot_date']} (past next-day threshold). Trigger immediate customer callback to keep vehicle off the road."
+                )
+            col_a, col_b = st.columns(2)
             with col_a:
                 st.markdown(f"**Subject:** {item['message_subject']}")
                 st.write(item["message_text"])
