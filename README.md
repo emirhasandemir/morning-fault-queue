@@ -41,3 +41,12 @@ Added strict field-level constraints (`Field(min_length=1)` for string identifie
 ### Safety Benchmark Report (`evaluate_safety.py`)
 - Evaluates triage predictions against Hannah's 60 `hand_checked == TRUE` labels using `message_id` as the match key and `hand_checked_safety_fault` as ground truth.
 - **Report:** [`data/safety_evaluation_report.md`](data/safety_evaluation_report.md)
+
+## Morning Fault Queue Streamlit App (`app.py`)
+
+- Interactive dispatch queue joining `data/triaged_fault_queue.json` with `data/booked_appointments.csv` on `message_id`.
+- Enforces strict tie-breaking: `safety_urgent` -> `soon` -> `routine`, with active alert codes / stranded vehicles placed ahead of calm-tone hidden-rule cases, ordered oldest-first (`received_at`) so angry tone never jumps the line.
+- Live **Paste New Message** triage box validates incoming reports via `FaultTriageResult` (`models.py`), assigns an open slot via `book_slots.py`, and inserts the card into its rightful priority rank.
+
+### Live Triage Verification (`MSG-10309`)
+![MSG-10309 Safety Urgent Triage](data/msg_10309_safety_triage.png)
