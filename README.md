@@ -29,3 +29,15 @@ Added strict field-level constraints (`Field(min_length=1)` for string identifie
 - Verified exact 300-row dataset load from `data/Overnight Fault Message Batch (16 November 2026).csv`.
 - Classified and validated all 300 records through `FaultTriageResult`: **103 `safety_urgent`**, **10 `soon`**, and **187 `routine`**.
 - Saved the prioritized queue (sorted with `safety_urgent` first) to `data/triaged_fault_queue.json`.
+
+## Slot Scheduling & Safety Evaluation
+
+### Idempotent Slot Booking (`book_slots.py`)
+- Groups triaged messages by unique physical vehicle (`customer_name`, `vin_last6`, `vehicle_model`, `model_year`) to prevent double-booking while keeping repeat owners' different vehicles separate.
+- Enforces code-level idempotency via a local SQLite state store (`processed_messages` and `booked_slots`).
+- Prioritizes `P1_SAFETY` vehicles first and routes Monday bay overflow cases to Tuesday's earliest slots with an immediate do-not-drive callback flag.
+- **Output:** [`data/booked_appointments.csv`](data/booked_appointments.csv) (299 unique vehicle appointments accounting for 300/300 messages).
+
+### Safety Benchmark Report (`evaluate_safety.py`)
+- Evaluates triage predictions against Hannah's 60 `hand_checked == TRUE` labels using `message_id` as the match key and `hand_checked_safety_fault` as ground truth.
+- **Report:** [`data/safety_evaluation_report.md`](data/safety_evaluation_report.md)

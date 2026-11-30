@@ -18,7 +18,7 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": true,
-      "reasoning": "Hidden brake safety rule: pedal sinks further and shudder through wheel when slowing indicates brake/vehicle control degradation; safety-critical, stop driving and tow."
+      "reasoning": "Brake pedal sinks further and shudder when slowing, indicating brake degradation."
     },
     "priority_rank": 1
   },
@@ -41,7 +41,7 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": true,
-      "reasoning": "Hidden brake symptom: soft pedal sinking; safety urgent, stop driving and tow."
+      "reasoning": "Although the driver is calm and no warning light is present, the brake pedal sinking further on off-ramps is a brake degradation symptom under the hidden physical safety rule."
     },
     "priority_rank": 2
   },
@@ -64,7 +64,7 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": true,
-      "reasoning": "Soft/sinking brake pedal indicates brake control degradation; hidden safety risk."
+      "reasoning": "Brake pedal feels softer and sinks further off-ramp; hidden physical safety rule applies per brake degradation symptoms."
     },
     "priority_rank": 3
   },
@@ -86,8 +86,8 @@
       "urgency_tag": "safety_urgent",
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": true,
-      "triggered_by_hidden_rule": false,
-      "reasoning": "Confirmed safety alert code BRK_w003 is present, triggering the escalation lock despite the driver saying no rush."
+      "triggered_by_hidden_rule": true,
+      "reasoning": "BRK_w003 and soft brake pedal; safety critical."
     },
     "priority_rank": 4
   },
@@ -110,7 +110,7 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": true,
-      "reasoning": "Steering tug left when stopping indicates possible steering/vehicle control degradation; hidden physical safety rule triggered."
+      "reasoning": "Steering feels odd and tugs left when stopping, indicating possible steering or brake control degradation; hidden physical safety rule triggers urgent tow."
     },
     "priority_rank": 5
   },
@@ -132,8 +132,8 @@
       "urgency_tag": "safety_urgent",
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": true,
-      "triggered_by_hidden_rule": true,
-      "reasoning": "ABS_w002 safety alert and long brake pedal; hidden brake degradation; stop driving and tow."
+      "triggered_by_hidden_rule": false,
+      "reasoning": "ABS_w002 safety alert code present; vehicle already stopped due to unsafe feeling."
     },
     "priority_rank": 6
   },
@@ -155,8 +155,8 @@
       "urgency_tag": "safety_urgent",
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": true,
-      "triggered_by_hidden_rule": true,
-      "reasoning": "Confirmed ABS_w002 safety alert and brake pulling left under braking; truncated note but safety-critical, stop driving and tow."
+      "triggered_by_hidden_rule": false,
+      "reasoning": "ABS_w002 safety alert code present; also brake pull left symptom before truncation."
     },
     "priority_rank": 7
   },
@@ -179,7 +179,7 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": true,
-      "reasoning": "A softer pedal that sinks further before biting is a brake-degradation symptom, so the hidden safety rule applies."
+      "reasoning": "No alert code, but softer pedal sinking further before biting describes a soft/sinking brake pedal, triggering the hidden physical safety rule."
     },
     "priority_rank": 8
   },
@@ -202,7 +202,7 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": true,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Vehicle alert code ESP_w003 is a confirmed safety alert code; escalation lock applies."
+      "reasoning": "ESP_w003 is a confirmed safety alert code; immediate tow required."
     },
     "priority_rank": 9
   },
@@ -225,7 +225,7 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": true,
       "triggered_by_hidden_rule": false,
-      "reasoning": "ABS_w002 is a confirmed safety alert code; the advisor note is also truncated mid-sentence, so human advisor review is needed."
+      "reasoning": "Confirmed safety alert code ABS_w002; truncated advisor note cannot be downgraded to routine because the safety code appears before cutoff."
     },
     "priority_rank": 10
   },
@@ -247,8 +247,8 @@
       "urgency_tag": "safety_urgent",
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": true,
-      "triggered_by_hidden_rule": false,
-      "reasoning": "BRK_w003 safety alert code indicates brake system issue"
+      "triggered_by_hidden_rule": true,
+      "reasoning": "BRK_w003 safety alert and spongy brake pedal indicate brake degradation; safety escalation required."
     },
     "priority_rank": 11
   },
@@ -271,7 +271,7 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": true,
-      "reasoning": "Steering pulls under braking; hidden vehicle control safety risk."
+      "reasoning": "Steering wheel pulls left when braking; hidden physical safety rule applies per pulling-to-one-side-under-braking symptom."
     },
     "priority_rank": 12
   },
@@ -294,7 +294,7 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": true,
       "triggered_by_hidden_rule": true,
-      "reasoning": "Confirmed ABS warning and brake pedal anomaly; safety urgent, stop driving and tow."
+      "reasoning": "ABS_w002 is a confirmed safety alert code, and the report of the brake pedal going down before it bit is a brake degradation symptom."
     },
     "priority_rank": 13
   },
@@ -317,7 +317,7 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": true,
-      "reasoning": "Tugging/pulling to the left when stopping is a brake/vehicle-control degradation symptom, so the hidden safety rule applies."
+      "reasoning": "No alert code, but tugging/pulling to one side when stopping describes pulling under braking, triggering the hidden physical safety rule."
     },
     "priority_rank": 14
   },
@@ -340,7 +340,7 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": true,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Vehicle alert code EPAS_a191 is a confirmed safety alert code; power steering warning and heavy steering."
+      "reasoning": "EPAS_a191 is a confirmed safety alert code for power steering; immediate tow required."
     },
     "priority_rank": 15
   },
@@ -363,7 +363,7 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": true,
       "triggered_by_hidden_rule": true,
-      "reasoning": "ABS_w002 is a confirmed safety alert code, and the long brake pedal before engagement is a brake degradation symptom."
+      "reasoning": "ABS_w002 safety code and long brake pedal before bite indicate brake degradation; stop driving/tow."
     },
     "priority_rank": 16
   },
@@ -385,8 +385,8 @@
       "urgency_tag": "safety_urgent",
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": true,
-      "triggered_by_hidden_rule": false,
-      "reasoning": "EPAS_w202 safety alert for steering heavy at parking speed"
+      "triggered_by_hidden_rule": true,
+      "reasoning": "EPAS_w202 steering warning and heavy steering at parking speed indicate loss of steering assist/control; safety escalation required."
     },
     "priority_rank": 17
   },
@@ -408,8 +408,8 @@
       "urgency_tag": "safety_urgent",
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": true,
-      "triggered_by_hidden_rule": true,
-      "reasoning": "EPAS steering assist warning/heavy steering; safety alert and hidden assist loss."
+      "triggered_by_hidden_rule": false,
+      "reasoning": "EPAS_w202 safety alert code present; steering went heavy at parking speed with warning chime."
     },
     "priority_rank": 18
   },
@@ -432,7 +432,7 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": true,
-      "reasoning": "Hidden brake control risk: soft pedal and pulling under braking; safety urgent, stop driving and tow."
+      "reasoning": "Although the driver is calm and no alert code is present, the car tugging to the left while slowing and a softer brake pedal indicate brake/steering degradation."
     },
     "priority_rank": 19
   },
@@ -455,7 +455,7 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": true,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Vehicle alert code ABS_w002 is a confirmed safety alert code; ABS warning."
+      "reasoning": "ABS_w002 is a confirmed safety alert code; immediate tow required."
     },
     "priority_rank": 20
   },
@@ -478,7 +478,7 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": true,
-      "reasoning": "Pulling to the left under braking and steering wheel tug are hidden brake/steering degradation symptoms, so escalation is required despite no alert code."
+      "reasoning": "Car pulls/tugs left under braking and steering wheel pulls; hidden brake/steering control degradation."
     },
     "priority_rank": 21
   },
@@ -501,7 +501,7 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": true,
-      "reasoning": "Hidden brake symptom: grinding through pedal at stops; safety urgent, stop driving and tow."
+      "reasoning": "Grinding felt through the brake pedal when stopping is a brake degradation symptom, so the hidden physical safety rule applies despite no alert code."
     },
     "priority_rank": 22
   },
@@ -524,7 +524,7 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": true,
-      "reasoning": "Advisor note describes soft brake pedal and increased pedal travel; hidden physical safety rule for brake degradation triggered."
+      "reasoning": "Advisor note describes soft brake pedal and increased pedal travel, indicating brake system degradation; hidden physical safety rule triggers urgent tow."
     },
     "priority_rank": 23
   },
@@ -547,7 +547,7 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": true,
-      "reasoning": "hidden rule triggered - brake pedal grinding and car tugs left under braking indicate brake system degradation"
+      "reasoning": "Grinding through pedal when stopping and pulling/tugging under braking are brake control symptoms; safety escalation required."
     },
     "priority_rank": 24
   },
@@ -569,8 +569,8 @@
       "urgency_tag": "safety_urgent",
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": true,
-      "triggered_by_hidden_rule": true,
-      "reasoning": "BRK_w003 safety alert and brake pedal lower; hidden brake issue; stop driving and tow."
+      "triggered_by_hidden_rule": false,
+      "reasoning": "BRK_w003 safety alert code present; pedal feels lower than usual; car already at home."
     },
     "priority_rank": 25
   },
@@ -593,7 +593,7 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": true,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Vehicle alert code BRK_w003 is a confirmed safety alert code; brake warning and grinding sensation."
+      "reasoning": "BRK_w003 is a confirmed safety alert code; grinding sensation when braking reinforces urgency."
     },
     "priority_rank": 26
   },
@@ -616,7 +616,7 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": true,
-      "reasoning": "Grinding when stopping and soft brake pedal; hidden brake safety risk."
+      "reasoning": "Grinding when stopping and softer brake pedal; hidden physical safety rule applies despite no alert code."
     },
     "priority_rank": 27
   },
@@ -639,7 +639,7 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": true,
       "triggered_by_hidden_rule": true,
-      "reasoning": "Confirmed EPAS warning and steering degradation; safety urgent, stop driving and tow."
+      "reasoning": "EPAS_w202 is a confirmed safety alert code, and the steering pulling/heavy-then-light symptom is a steering degradation symptom."
     },
     "priority_rank": 28
   },
@@ -662,7 +662,7 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": true,
       "triggered_by_hidden_rule": false,
-      "reasoning": "BRK_w003 is a confirmed safety alert code, so the amber brake warning requires immediate safety escalation."
+      "reasoning": "BRK_w003 amber brake warning; safety critical, stop driving/tow."
     },
     "priority_rank": 29
   },
@@ -685,7 +685,7 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": true,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Vehicle alert code BRK_w003 is a confirmed safety alert code; brake warning and long pedal travel."
+      "reasoning": "BRK_w003 safety alert code; brake pedal goes long before biting, confirming urgent tow."
     },
     "priority_rank": 30
   },
@@ -707,8 +707,8 @@
       "urgency_tag": "safety_urgent",
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": true,
-      "triggered_by_hidden_rule": false,
-      "reasoning": "ESP_w003 safety alert for stability control warning on wet road"
+      "triggered_by_hidden_rule": true,
+      "reasoning": "ESP_w003 stability warning and loss of stability/sliding wide are critical control safety events; safety escalation required."
     },
     "priority_rank": 31
   },
@@ -731,7 +731,7 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": true,
-      "reasoning": "No alert code, but the driver reports a sinking/soft brake pedal with shudder, which is a physical brake degradation symptom covered by the hidden physical safety rule."
+      "reasoning": "Soft/sinking brake pedal with shudder indicates brake control degradation; hidden safety risk."
     },
     "priority_rank": 32
   },
@@ -754,7 +754,7 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": true,
-      "reasoning": "Brake pedal feels soft and stopping takes longer than usual - hidden physical safety rule (soft/sinking brake pedal) applies."
+      "reasoning": "Alert code is NONE and the driver is calm, but a soft brake pedal with longer stopping distance is a hidden brake degradation symptom. The escalation lock forces safety_urgent and stop_driving_and_tow despite the relaxed tone."
     },
     "priority_rank": 33
   },
@@ -776,8 +776,8 @@
       "urgency_tag": "safety_urgent",
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": true,
-      "triggered_by_hidden_rule": false,
-      "reasoning": "Confirmed safety alert code ESP_w003 is present, triggering the escalation lock regardless of tone."
+      "triggered_by_hidden_rule": true,
+      "reasoning": "ESP_w003 confirmed stability steering alert and reported loose steering; safety critical."
     },
     "priority_rank": 34
   },
@@ -800,7 +800,7 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": true,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Vehicle alert code ESP_w003 is a confirmed safety alert code; stability warning and pulling right under braking."
+      "reasoning": "ESP_w003 safety alert code present; car pulls right when braking, confirming urgent tow."
     },
     "priority_rank": 35
   },
@@ -823,7 +823,7 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": true,
-      "reasoning": "Grinding when stopping and brakes feeling off are hidden brake degradation symptoms, requiring escalation despite the calm tone and no alert code."
+      "reasoning": "Grinding when stopping and brakes feel off; hidden brake control degradation."
     },
     "priority_rank": 36
   },
@@ -845,8 +845,8 @@
       "urgency_tag": "safety_urgent",
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": true,
-      "triggered_by_hidden_rule": true,
-      "reasoning": "ESP_w003 stability warning indicates control risk; safety alert and hidden control issue."
+      "triggered_by_hidden_rule": false,
+      "reasoning": "ESP_w003 safety alert code present; stability warning came on during wet corner."
     },
     "priority_rank": 37
   },
@@ -868,8 +868,8 @@
       "urgency_tag": "safety_urgent",
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": true,
-      "triggered_by_hidden_rule": false,
-      "reasoning": "Confirmed safety alert code BRK_w003 is present, and the driver also reports a soft brake pedal, reinforcing the safety escalation."
+      "triggered_by_hidden_rule": true,
+      "reasoning": "BRK_w003 and soft pedal on stopping; safety critical."
     },
     "priority_rank": 38
   },
@@ -892,7 +892,7 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": true,
-      "reasoning": "Car pulls to left when slowing to stop - hidden physical safety rule (pulling to one side under braking) applies."
+      "reasoning": "Alert code is NONE, but the vehicle pulling to the left while slowing to a stop is pulling under braking, a hidden safety symptom requiring steering correction. Escalation lock applies."
     },
     "priority_rank": 39
   },
@@ -915,7 +915,7 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": true,
-      "reasoning": "No alert code, but pulling to one side under braking with a grabby brake pedal is a physical brake/control degradation symptom covered by the hidden rule."
+      "reasoning": "Car pulling left under braking and grabby brake pedal indicate brake/steering control degradation; hidden safety risk."
     },
     "priority_rank": 40
   },
@@ -938,7 +938,7 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": true,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Vehicle alert code BRK_a001 is a confirmed safety alert code; brake warning and long pedal feel."
+      "reasoning": "BRK_a001 is a confirmed safety alert code; brake pedal feels long, reinforcing immediate tow."
     },
     "priority_rank": 41
   },
@@ -961,7 +961,7 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": true,
-      "reasoning": "Brake pedal sinks further down when stopping at lights - hidden physical safety rule (soft/sinking brake pedal) applies."
+      "reasoning": "Alert code is NONE and the driver says no rush, but a brake pedal that sinks further the longer it is held is a sinking brake pedal, a hidden safety symptom. Escalation lock overrides the relaxed request."
     },
     "priority_rank": 42
   },
@@ -984,7 +984,7 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": true,
       "triggered_by_hidden_rule": false,
-      "reasoning": "ABS_w002 safety alert code present - escalates to safety_urgent/stop driving regardless of tone."
+      "reasoning": "ABS_w002 is a confirmed safety alert code, so the escalation lock applies regardless of tone. The reported softer pedal and stability light corroborate a brake control concern; stop driving and tow."
     },
     "priority_rank": 43
   },
@@ -1006,8 +1006,8 @@
       "urgency_tag": "safety_urgent",
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": true,
-      "triggered_by_hidden_rule": true,
-      "reasoning": "BRK_a001 brake pedal to floor; safety alert and hidden brake failure risk."
+      "triggered_by_hidden_rule": false,
+      "reasoning": "BRK_a001 safety alert code present; brake pedal dropped to floor; car not driven since."
     },
     "priority_rank": 44
   },
@@ -1030,7 +1030,7 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": true,
       "triggered_by_hidden_rule": true,
-      "reasoning": "Confirmed brake warning and sinking pedal; safety urgent, stop driving and tow."
+      "reasoning": "BRK_w003 is a confirmed safety alert code, and the sinking brake pedal with a brake warning light is a brake degradation symptom."
     },
     "priority_rank": 45
   },
@@ -1053,7 +1053,7 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": true,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Vehicle alert code ABS_w002 is a confirmed safety alert code."
+      "reasoning": "Confirmed safety alert code ABS_w002 is present; escalation lock applies regardless of calm tone or advisor recommendation."
     },
     "priority_rank": 46
   },
@@ -1075,8 +1075,8 @@
       "urgency_tag": "safety_urgent",
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": true,
-      "triggered_by_hidden_rule": false,
-      "reasoning": "Confirmed safety alert code ABS_w002 is present, triggering the escalation lock."
+      "triggered_by_hidden_rule": true,
+      "reasoning": "ABS_w002 and wheels locking easily under braking; safety critical."
     },
     "priority_rank": 47
   },
@@ -1099,7 +1099,7 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": true,
-      "reasoning": "Grinding feel when pressing pedal at traffic lights - hidden physical safety rule (brake grinding when stopping) applies."
+      "reasoning": "Alert code is NONE and the driver is apologetic and self-doubting, but grinding/scaping felt when pressing the pedal at traffic lights is grinding when stopping, a hidden brake symptom. Escalation lock applies."
     },
     "priority_rank": 48
   },
@@ -1122,7 +1122,7 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": true,
-      "reasoning": "Driver reports wheel tugs to the left when stopping, indicating pulling under braking (hidden physical safety rule)."
+      "reasoning": "No alert code, but the driver describes the wheel tugging to one side when stopping, which matches the hidden physical safety rule for pulling under braking."
     },
     "priority_rank": 49
   },
@@ -1144,8 +1144,8 @@
       "urgency_tag": "safety_urgent",
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": true,
-      "triggered_by_hidden_rule": true,
-      "reasoning": "ESP_w003 is a confirmed safety alert code, and the car feeling unsettled while turning indicates vehicle control degradation."
+      "triggered_by_hidden_rule": false,
+      "reasoning": "ESP_w003 stability control light on during turn; safety critical, stop driving/tow."
     },
     "priority_rank": 50
   },
@@ -1168,7 +1168,7 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": true,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Vehicle alert code ESP_w003 is a confirmed safety alert code."
+      "reasoning": "Confirmed safety alert code ESP_w003 is present; escalation lock applies."
     },
     "priority_rank": 51
   },
@@ -1191,7 +1191,7 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": true,
-      "reasoning": "No alert code, but pulling to one side under braking with uneven steering feel is a physical brake/control degradation symptom covered by the hidden rule."
+      "reasoning": "Steering pulls when braking and uneven steering wheel indicate control degradation; hidden safety risk."
     },
     "priority_rank": 52
   },
@@ -1214,7 +1214,7 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": true,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Confirmed ABS warning; safety urgent, stop driving and tow."
+      "reasoning": "ABS_w002 is a confirmed safety alert code, so escalation is required even though the driver reports the pedal felt normal and the car stopped fine."
     },
     "priority_rank": 53
   },
@@ -1237,7 +1237,7 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": true,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Confirmed safety alert code BRK_a001 is present, triggering the escalation lock."
+      "reasoning": "BRK_a001 brake fluid warning; safety critical, advised not driving until checked."
     },
     "priority_rank": 54
   },
@@ -1260,7 +1260,7 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": true,
       "triggered_by_hidden_rule": false,
-      "reasoning": "ESP_w003 safety alert code present - escalates to safety_urgent/stop driving regardless of tone."
+      "reasoning": "ESP_w003 is a confirmed safety alert code, triggering the escalation lock. The vehicle feeling unsettled through a corner reinforces the control concern; stop driving and tow."
     },
     "priority_rank": 55
   },
@@ -1283,7 +1283,7 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": true,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Vehicle alert code BRK_w003 is a confirmed safety alert code."
+      "reasoning": "Confirmed safety alert code BRK_w003 is present, and the driver also reports a softer, longer brake pedal; escalation lock applies."
     },
     "priority_rank": 56
   },
@@ -1305,8 +1305,8 @@
       "urgency_tag": "safety_urgent",
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": true,
-      "triggered_by_hidden_rule": false,
-      "reasoning": "ABS_w002 safety alert; ABS light flickers when braking, pedal pulsed and went soft"
+      "triggered_by_hidden_rule": true,
+      "reasoning": "ABS_w002 safety alert and ABS flicker/soft pedal indicate brake system degradation; safety escalation required."
     },
     "priority_rank": 57
   },
@@ -1329,7 +1329,7 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": true,
-      "reasoning": "hidden rule triggered - soft sinking brake pedal indicates brake system degradation"
+      "reasoning": "Soft brake pedal that sinks and does not bite indicates brake degradation; safety escalation required."
     },
     "priority_rank": 58
   },
@@ -1351,8 +1351,8 @@
       "urgency_tag": "safety_urgent",
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": true,
-      "triggered_by_hidden_rule": false,
-      "reasoning": "Confirmed safety alert code ESP_w003 is present, triggering the escalation lock."
+      "triggered_by_hidden_rule": true,
+      "reasoning": "ESP_w003 traction/stability warning and cut power in rain; safety critical."
     },
     "priority_rank": 59
   },
@@ -1375,7 +1375,7 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": true,
-      "reasoning": "Brake pedal sinks slowly on descent and car pulls left when braking gently, indicating brake pedal degradation and pulling under braking (hidden physical safety rule)."
+      "reasoning": "No alert code, but the driver describes a sinking brake pedal and pulling to the left under gentle braking, matching the hidden physical safety rule for brake degradation."
     },
     "priority_rank": 60
   },
@@ -1398,7 +1398,7 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": true,
       "triggered_by_hidden_rule": false,
-      "reasoning": "BRK_w003 safety alert code for brake warning on dash"
+      "reasoning": "BRK_w003 safety alert requires safety_urgent triage despite normal driving feel; do not drive until checked."
     },
     "priority_rank": 61
   },
@@ -1420,8 +1420,8 @@
       "urgency_tag": "safety_urgent",
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": true,
-      "triggered_by_hidden_rule": true,
-      "reasoning": "ABS_w002 and brake feel different/grabby; safety alert and hidden brake issue; stop driving and tow."
+      "triggered_by_hidden_rule": false,
+      "reasoning": "ABS_w002 safety alert code present; brakes feel grabby at low speed in traffic."
     },
     "priority_rank": 62
   },
@@ -1444,7 +1444,7 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": true,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Vehicle alert code EPAS_w202 is a confirmed safety alert code."
+      "reasoning": "Confirmed safety alert code EPAS_w202 is present, with heavy steering at low speed; escalation lock applies."
     },
     "priority_rank": 63
   },
@@ -1467,9 +1467,32 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": true,
-      "reasoning": "Hidden brake safety rule triggered by grinding when stopping and soft brake pedal; safety-critical, stop driving and tow."
+      "reasoning": "Brake pedal feels soft at bottom and grinding when stopping indicates brake degradation; hidden safety rule applies."
     },
     "priority_rank": 64
+  },
+  {
+    "message_id": "MSG-10219",
+    "received_at": "2026-11-16T02:28:00",
+    "channel": "email",
+    "customer_name": "Ingrid Solberg",
+    "vehicle_model": "Model S",
+    "model_year": 2020,
+    "vin_last6": "Q1LB62",
+    "odometer_km": 78215,
+    "service_center": "Fremont Service Center",
+    "vehicle_alert_code": "NONE",
+    "message_subject": "wheel shimmy at highway speed",
+    "message_text": "Since I hit 110 km/h on the motorway the steering wheel starts to shimmy in my hands, a fast side to side wobble that settles when I ease off. No warning light has come up. I would like it looked at before the next long drive.",
+    "triage": {
+      "message_id": "MSG-10219",
+      "urgency_tag": "safety_urgent",
+      "fix_path": "stop_driving_and_tow",
+      "triggered_by_alert_code": false,
+      "triggered_by_hidden_rule": true,
+      "reasoning": "Steering wheel shimmy at highway speed indicates steering/control degradation; safety escalation required."
+    },
+    "priority_rank": 65
   },
   {
     "message_id": "MSG-10226",
@@ -1490,9 +1513,9 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": true,
-      "reasoning": "Truncated advisor note but describes car pulling left when stopping (brake/steering symptom), triggering hidden safety rule. Urgent: stop driving and tow."
+      "reasoning": "Vehicle pulls left when stopping (brake/steering degradation) and note is truncated; safety symptom present, so safety_urgent and stop_driving_and_tow."
     },
-    "priority_rank": 65
+    "priority_rank": 66
   },
   {
     "message_id": "MSG-10163",
@@ -1513,9 +1536,9 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": true,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Vehicle alert code ABS_w002 is a confirmed safety alert code."
+      "reasoning": "Confirmed safety alert code ABS_w002 is present, with additional reports of soft pedal and pulling under braking; escalation lock applies."
     },
-    "priority_rank": 66
+    "priority_rank": 67
   },
   {
     "message_id": "MSG-10178",
@@ -1535,31 +1558,8 @@
       "urgency_tag": "safety_urgent",
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": true,
-      "triggered_by_hidden_rule": true,
-      "reasoning": "Confirmed ESP_w003 safety alert and instability felt under hard braking; safety-critical, stop driving and tow."
-    },
-    "priority_rank": 67
-  },
-  {
-    "message_id": "MSG-10165",
-    "received_at": "2026-11-16T02:55:00",
-    "channel": "mobile_app",
-    "customer_name": "Dorothy Ferris",
-    "vehicle_model": "Model 3",
-    "model_year": 2019,
-    "vin_last6": "2BZ044",
-    "odometer_km": 126418,
-    "service_center": "Sacramento Service Center",
-    "vehicle_alert_code": "NONE",
-    "message_subject": "quick question about a noise",
-    "message_text": "Hi there, sorry to bother you. There's a grinding noise from the front wheels when I'm stopped at the lights, and it stops once I move off again. It's been happening for about a week. No warning lights on screen. Thanks so much.",
-    "triage": {
-      "message_id": "MSG-10165",
-      "urgency_tag": "safety_urgent",
-      "fix_path": "stop_driving_and_tow",
-      "triggered_by_alert_code": false,
-      "triggered_by_hidden_rule": true,
-      "reasoning": "Grinding noise from front wheels when stopped at lights indicates brake grinding when stopping (hidden physical safety rule)."
+      "triggered_by_hidden_rule": false,
+      "reasoning": "ESP_w003 is a confirmed safety alert code."
     },
     "priority_rank": 68
   },
@@ -1581,8 +1581,8 @@
       "urgency_tag": "safety_urgent",
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": true,
-      "triggered_by_hidden_rule": true,
-      "reasoning": "Confirmed BRK_w003 safety alert and brake pulling to right under braking; safety-critical, stop driving and tow."
+      "triggered_by_hidden_rule": false,
+      "reasoning": "BRK_w003 is a confirmed safety alert code."
     },
     "priority_rank": 69
   },
@@ -1605,7 +1605,7 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": true,
       "triggered_by_hidden_rule": false,
-      "reasoning": "ABS warning code ABS_w002 present in safety alert codes list, triggering mandatory safety escalation."
+      "reasoning": "ABS alert code present, safety_urgent and stop_driving_and_tow required."
     },
     "priority_rank": 70
   },
@@ -1628,7 +1628,7 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": true,
-      "reasoning": "Describes brake pedal sinking further each week (soft/sinking brake pedal), explicitly listed hidden physical safety rule. Urgent: stop driving and tow."
+      "reasoning": "Brake pedal sinking and delayed bite indicate brake degradation; hidden rule triggers safety_urgent and stop_driving_and_tow."
     },
     "priority_rank": 71
   },
@@ -1651,7 +1651,7 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": true,
-      "reasoning": "Describes stiff steering at low speed (heavy/stiff unresponsive steering symptom), triggering hidden physical safety rule. Urgent: stop driving and tow."
+      "reasoning": "Steering feels heavy and catches, indicating steering degradation; hidden rule triggers safety_urgent and stop_driving_and_tow."
     },
     "priority_rank": 72
   },
@@ -1673,8 +1673,8 @@
       "urgency_tag": "safety_urgent",
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": true,
-      "triggered_by_hidden_rule": true,
-      "reasoning": "BRK_w003 and soft/long brake pedal; safety alert and hidden brake risk."
+      "triggered_by_hidden_rule": false,
+      "reasoning": "BRK_w003 safety alert code present; pedal feels soft and long; car parked after careful drive home."
     },
     "priority_rank": 73
   },
@@ -1697,7 +1697,7 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": true,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Brake warning code BRK_w003 present in safety alert codes list, triggering mandatory safety escalation."
+      "reasoning": "Brake warning light code present, safety_urgent and stop_driving_and_tow."
     },
     "priority_rank": 74
   },
@@ -1719,8 +1719,8 @@
       "urgency_tag": "safety_urgent",
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": true,
-      "triggered_by_hidden_rule": true,
-      "reasoning": "Confirmed ABS_w002 safety alert and pulsing brake pedal; safety-critical, stop driving and tow."
+      "triggered_by_hidden_rule": false,
+      "reasoning": "ABS_w002 is a confirmed safety alert code."
     },
     "priority_rank": 75
   },
@@ -1743,7 +1743,7 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": true,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Vehicle alert code BRK_a001 is a confirmed safety alert code."
+      "reasoning": "Confirmed safety alert code BRK_a001 is present, with soft/sinking brake pedal; escalation lock applies."
     },
     "priority_rank": 76
   },
@@ -1766,7 +1766,7 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": true,
-      "reasoning": "Hidden steering safety rule: heavy and pulling steering at low speed indicates control degradation; safety-critical, stop driving and tow."
+      "reasoning": "Steering feels heavy and pulls to one side at low speed, indicating steering degradation."
     },
     "priority_rank": 77
   },
@@ -1789,7 +1789,7 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": true,
       "triggered_by_hidden_rule": false,
-      "reasoning": "EPAS warning code EPAS_w202 present in safety alert codes list, triggering mandatory safety escalation."
+      "reasoning": "EPAS alert code present, safety_urgent and stop_driving_and_tow required."
     },
     "priority_rank": 78
   },
@@ -1812,7 +1812,7 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": true,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Brake fault code BRK_a001 present in safety alert codes list, triggering mandatory safety escalation."
+      "reasoning": "Brake fault alert code and spongy pedal indicate safety issue; safety_urgent and stop_driving_and_tow."
     },
     "priority_rank": 79
   },
@@ -1835,7 +1835,7 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": true,
-      "reasoning": "Describes tugging left when stopping and heavier steering, matching hidden physical safety rule for pulling under braking and heavy/stiff steering."
+      "reasoning": "Calm tone, but text describes pulling to one side when stopping and heavier steering, which are brake/steering degradation symptoms."
     },
     "priority_rank": 80
   },
@@ -1857,8 +1857,8 @@
       "urgency_tag": "safety_urgent",
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": true,
-      "triggered_by_hidden_rule": true,
-      "reasoning": "Confirmed EPAS_w202 safety alert and stiff steering at low speed; safety-critical, stop driving and tow."
+      "triggered_by_hidden_rule": false,
+      "reasoning": "EPAS_w202 is a confirmed safety alert code."
     },
     "priority_rank": 81
   },
@@ -1881,7 +1881,7 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": true,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Vehicle alert code EPAS_a191 is a confirmed safety alert code."
+      "reasoning": "Confirmed safety alert code EPAS_a191 is present (steering assist warning); escalation lock applies even though owner says car drives normally."
     },
     "priority_rank": 82
   },
@@ -1904,7 +1904,7 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": true,
-      "reasoning": "Hidden brake safety rule: spongy brake pedal that sinks too far indicates brake degradation; safety-critical, stop driving and tow."
+      "reasoning": "Brake pedal feels spongy and sinks after long descent, indicating brake system issue."
     },
     "priority_rank": 83
   },
@@ -1927,7 +1927,7 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": true,
       "triggered_by_hidden_rule": false,
-      "reasoning": "ESP warning code ESP_w003 present in safety alert codes list, triggering mandatory safety escalation."
+      "reasoning": "ESP alert code present, safety_urgent and stop_driving_and_tow required."
     },
     "priority_rank": 84
   },
@@ -1949,8 +1949,8 @@
       "urgency_tag": "safety_urgent",
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": true,
-      "triggered_by_hidden_rule": false,
-      "reasoning": "Confirmed safety alert code ABS_w002 with long brake pedal; escalation lock applies."
+      "triggered_by_hidden_rule": true,
+      "reasoning": "ABS_w002 is a confirmed safety alert code, and the text also describes a long brake pedal after a hard stop."
     },
     "priority_rank": 85
   },
@@ -1973,7 +1973,7 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": true,
-      "reasoning": "Describes brake pedal grabbing unevenly and car pulling to one side when stopping (pulling to one side under braking), triggering hidden safety rule. Urgent: stop driving and tow."
+      "reasoning": "Brake pedal uneven grab and pulling to side indicate brake degradation; hidden rule triggers safety_urgent and stop_driving_and_tow."
     },
     "priority_rank": 86
   },
@@ -1995,8 +1995,8 @@
       "urgency_tag": "safety_urgent",
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": true,
-      "triggered_by_hidden_rule": true,
-      "reasoning": "Confirmed ESP_w003 safety alert and loose feeling under braking; safety-critical, stop driving and tow."
+      "triggered_by_hidden_rule": false,
+      "reasoning": "ESP_w003 is a confirmed safety alert code."
     },
     "priority_rank": 87
   },
@@ -2018,8 +2018,8 @@
       "urgency_tag": "safety_urgent",
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": true,
-      "triggered_by_hidden_rule": false,
-      "reasoning": "Confirmed safety alert code ESP_w003 with stability control light flashing; escalation lock applies."
+      "triggered_by_hidden_rule": true,
+      "reasoning": "ESP_w003 is a confirmed safety alert code, and the car felt loose on a wet bend, indicating vehicle-control degradation."
     },
     "priority_rank": 88
   },
@@ -2042,7 +2042,7 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": true,
       "triggered_by_hidden_rule": false,
-      "reasoning": "ABS warning code ABS_w002 present and reappeared during hard stop; pedal felt different. Mandatory safety escalation."
+      "reasoning": "ABS alert code present, safety_urgent and stop_driving_and_tow required."
     },
     "priority_rank": 89
   },
@@ -2064,8 +2064,8 @@
       "urgency_tag": "safety_urgent",
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": true,
-      "triggered_by_hidden_rule": true,
-      "reasoning": "Confirmed BRK_a001 safety alert and brake pedal going near floor; safety-critical, stop driving and tow."
+      "triggered_by_hidden_rule": false,
+      "reasoning": "BRK_a001 is a confirmed safety alert code."
     },
     "priority_rank": 90
   },
@@ -2088,7 +2088,7 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": true,
-      "reasoning": "Describes car drifting to the right when braking hard (pulling to one side under braking), triggering hidden physical safety rule. Urgent: stop driving and tow."
+      "reasoning": "Car drifts to right when braking hard, indicating brake/steering degradation; hidden rule triggers safety_urgent and stop_driving_and_tow."
     },
     "priority_rank": 91
   },
@@ -2110,8 +2110,8 @@
       "urgency_tag": "safety_urgent",
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": true,
-      "triggered_by_hidden_rule": false,
-      "reasoning": "Confirmed safety alert code EPAS_a191 with stiff steering at low speed; escalation lock applies."
+      "triggered_by_hidden_rule": true,
+      "reasoning": "EPAS_a191 is a confirmed safety alert code, and the text describes heavy/stiff steering and pulling to the right."
     },
     "priority_rank": 92
   },
@@ -2134,7 +2134,7 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": true,
-      "reasoning": "Truncated advisor note, but describes tugging left when stopping and more noticeable when braking from higher speed before cutoff, matching hidden physical safety rule for pulling under braking."
+      "reasoning": "Advisor note is truncated, but before cutoff it describes tugging left when braking from higher speed, a brake/steering degradation symptom requiring safety escalation."
     },
     "priority_rank": 93
   },
@@ -2157,7 +2157,7 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": true,
       "triggered_by_hidden_rule": false,
-      "reasoning": "EPAS code EPAS_a191 present in safety alert codes list, with steering wheel jerk at low speed. Mandatory safety escalation."
+      "reasoning": "EPAS alert code present, safety_urgent and stop_driving_and_tow required."
     },
     "priority_rank": 94
   },
@@ -2180,7 +2180,7 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": true,
-      "reasoning": "Describes drifting right when braking downhill and needing to correct with the wheel, matching hidden physical safety rule for pulling to one side under braking."
+      "reasoning": "Polite tone, but text describes drifting/pulling to the right under braking, which is a brake/steering degradation symptom."
     },
     "priority_rank": 95
   },
@@ -2203,7 +2203,7 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": true,
       "triggered_by_hidden_rule": false,
-      "reasoning": "BRK_w003 is a confirmed safety alert code, so escalation is required regardless of the driver's calm tone."
+      "reasoning": "Confirmed safety alert code BRK_w003 (brake system warning) requires immediate escalation regardless of calm tone."
     },
     "priority_rank": 96
   },
@@ -2226,7 +2226,7 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": true,
-      "reasoning": "Loose steering and highway-speed wheel wobble describe steering/vehicle-control degradation, triggering the hidden safety rule."
+      "reasoning": "No alert code, but loose/wobbly steering at highway speed describes steering control degradation, triggering the hidden physical safety rule."
     },
     "priority_rank": 97
   },
@@ -2248,8 +2248,8 @@
       "urgency_tag": "safety_urgent",
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": true,
-      "triggered_by_hidden_rule": true,
-      "reasoning": "ABS_w002 is a confirmed safety alert code, and the pedal going soft is also a brake-degradation symptom."
+      "triggered_by_hidden_rule": false,
+      "reasoning": "Confirmed safety alert code ABS_w002; pedal softening further indicates brake system risk requiring immediate tow."
     },
     "priority_rank": 98
   },
@@ -2271,8 +2271,8 @@
       "urgency_tag": "safety_urgent",
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": true,
-      "triggered_by_hidden_rule": true,
-      "reasoning": "EPAS_a191 is a confirmed safety alert code, and heavy steering with a steering assist warning is a steering-degradation symptom."
+      "triggered_by_hidden_rule": false,
+      "reasoning": "Confirmed safety alert code EPAS_a191 with heavy steering and steering assist warning active."
     },
     "priority_rank": 99
   },
@@ -2295,7 +2295,7 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": true,
       "triggered_by_hidden_rule": false,
-      "reasoning": "ESP_w003 is a confirmed safety alert code, so escalation is required even though the warning cleared and the car felt fine."
+      "reasoning": "Confirmed safety alert code ESP_w003 (stability control warning) mandates urgent escalation even though the light cleared."
     },
     "priority_rank": 100
   },
@@ -2318,7 +2318,7 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": true,
-      "reasoning": "A brake pedal that goes long before biting is a brake-degradation symptom, so the hidden safety rule applies despite the polite tone."
+      "reasoning": "No alert code, but long brake pedal travel and needing to press further describes a soft/sinking brake pedal, triggering the hidden physical safety rule."
     },
     "priority_rank": 101
   },
@@ -2341,7 +2341,7 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": true,
       "triggered_by_hidden_rule": false,
-      "reasoning": "BRK_a001 is a confirmed safety alert code, so the vehicle should be stopped and towed."
+      "reasoning": "Confirmed safety alert code BRK_a001 (brake alert on screen) requires immediate stop-and-tow escalation."
     },
     "priority_rank": 102
   },
@@ -2364,7 +2364,7 @@
       "fix_path": "stop_driving_and_tow",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": true,
-      "reasoning": "Pulling to one side under hard braking is a brake/vehicle-control degradation symptom, so the hidden safety rule applies."
+      "reasoning": "No alert code, but pulling to one side under hard braking describes brake/pull degradation, triggering the hidden physical safety rule."
     },
     "priority_rank": 103
   },
@@ -2387,30 +2387,30 @@
       "fix_path": "book_same_day_service",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Advisor note truncated mid-sentence; non-safety charge port latch issue; conservatively tagged soon for same-day booking and human review."
+      "reasoning": "Truncated advisor note about charge port latch; non-safety issue but incomplete note requires conservative same-day booking and human review."
     },
     "priority_rank": 104
   },
   {
-    "message_id": "MSG-10206",
-    "received_at": "2026-11-15T21:06:00",
-    "channel": "mobile_app",
-    "customer_name": "Grace Okonkwo",
-    "vehicle_model": "Model 3",
-    "model_year": 2024,
-    "vin_last6": "D0VY74",
-    "odometer_km": 27560,
-    "service_center": "San Jose Service Center",
-    "vehicle_alert_code": "NONE",
-    "message_subject": "range dropping faster than usual",
-    "message_text": "Range fell about forty km overnight in the cold. I left it at 210 km last night and this morning it only shows around 170. Is that normal for this weather or should I book it in?",
+    "message_id": "MSG-10216",
+    "received_at": "2026-11-16T01:09:00",
+    "channel": "phone",
+    "customer_name": "Derek Ong",
+    "vehicle_model": "Model X",
+    "model_year": 2019,
+    "vin_last6": "M3CZ28",
+    "odometer_km": 118400,
+    "service_center": "Sacramento Service Center",
+    "vehicle_alert_code": "CP_a004",
+    "message_subject": "charge flap sticks open",
+    "message_text": "Advisor note: charge flap sticks open after a charge and owner says the flap needs a second push to close, it has happened three times this week and the owner says the",
     "triage": {
-      "message_id": "MSG-10206",
+      "message_id": "MSG-10216",
       "urgency_tag": "soon",
       "fix_path": "book_same_day_service",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "cold weather range reduction from 210km to 170km overnight, book service to verify"
+      "reasoning": "Advisor note is truncated mid-sentence; flagged soon and human advisor review needed."
     },
     "priority_rank": 105
   },
@@ -2433,7 +2433,7 @@
       "fix_path": "book_same_day_service",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Advisor note truncated mid-sentence; human advisor review needed; conservative soon service."
+      "reasoning": "Message truncated mid-sentence ('the latch seems to be catching on the'); conservative flag as soon with book_same_day_service; human advisor review needed."
     },
     "priority_rank": 106
   },
@@ -2456,7 +2456,7 @@
       "fix_path": "book_same_day_service",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Truncated advisor note; no safety code before cutoff, flag for human advisor review; soon."
+      "reasoning": "The advisor note is truncated mid-sentence, so it is treated conservatively as soon/book_same_day_service with human advisor review needed; no safety code or brake/steering symptom appears before the cutoff."
     },
     "priority_rank": 107
   },
@@ -2479,32 +2479,9 @@
       "fix_path": "book_same_day_service",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Advisor note is truncated mid-sentence; no safety code or brake/steering symptoms present. Conservative escalation to soon with human advisor review needed."
+      "reasoning": "Advisor note is truncated mid-sentence and incomplete; no safety code or brake/steering symptom appears before the cutoff, so it is treated conservatively as soon with human advisor review needed."
     },
     "priority_rank": 108
-  },
-  {
-    "message_id": "MSG-10219",
-    "received_at": "2026-11-16T02:28:00",
-    "channel": "email",
-    "customer_name": "Ingrid Solberg",
-    "vehicle_model": "Model S",
-    "model_year": 2020,
-    "vin_last6": "Q1LB62",
-    "odometer_km": 78215,
-    "service_center": "Fremont Service Center",
-    "vehicle_alert_code": "NONE",
-    "message_subject": "wheel shimmy at highway speed",
-    "message_text": "Since I hit 110 km/h on the motorway the steering wheel starts to shimmy in my hands, a fast side to side wobble that settles when I ease off. No warning light has come up. I would like it looked at before the next long drive.",
-    "triage": {
-      "message_id": "MSG-10219",
-      "urgency_tag": "soon",
-      "fix_path": "book_same_day_service",
-      "triggered_by_alert_code": false,
-      "triggered_by_hidden_rule": false,
-      "reasoning": "steering wheel shimmy at highway speed, no warning light, recommended before long drive"
-    },
-    "priority_rank": 109
   },
   {
     "message_id": "MSG-10250",
@@ -2525,32 +2502,32 @@
       "fix_path": "book_same_day_service",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Truncated advisor note cuts off at 'worse on the'; rattle from rear over bumps not described as brake/steering degradation symptom before cutoff. Flagged as 'soon' for same-day service review with human advisor needed."
+      "reasoning": "Message is truncated and describes a rear rattle (non‑safety); treat as soon with booking same day service and human review."
     },
-    "priority_rank": 110
+    "priority_rank": 109
   },
   {
-    "message_id": "MSG-10241",
-    "received_at": "2026-11-16T04:33:00",
-    "channel": "phone",
-    "customer_name": "Dee Ann Walsh",
-    "vehicle_model": "Model S",
-    "model_year": 2019,
-    "vin_last6": "Q24GT8",
-    "odometer_km": 126400,
-    "service_center": "Sacramento Service Center",
-    "vehicle_alert_code": "NONE",
-    "message_subject": "advisor note hum from rear",
-    "message_text": "Advisor note Owner reports hum from rear wheels at highway speed around 100 km/h. Says it began after the last tyre rotation and it stays steady rather than pulsing. Asked us to check the rear wheel bearings when",
+    "message_id": "MSG-10256",
+    "received_at": "2026-11-16T04:02:00",
+    "channel": "mobile_app",
+    "customer_name": "Lucia Fernandes",
+    "vehicle_model": "Model X",
+    "model_year": 2021,
+    "vin_last6": "6GM290",
+    "odometer_km": 83015,
+    "service_center": "San Jose Service Center",
+    "vehicle_alert_code": "WIP_w001",
+    "message_subject": "wipers stop mid sweep",
+    "message_text": "Front wipers keep stopping halfway across the glass when the rain gets heavy and then they jump back to the park spot. I have to hit the stalk again to get them going. Can someone look at this before the next storm?",
     "triage": {
-      "message_id": "MSG-10241",
+      "message_id": "MSG-10256",
       "urgency_tag": "soon",
       "fix_path": "book_same_day_service",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Truncated advisor note cuts off mid-sentence; no safety code or brake/steering symptom described before cutoff. Flagged as 'soon' for same-day service review with human advisor needed."
+      "reasoning": "Wipers stopping mid-sweep in heavy rain can impair visibility, so same-day service is appropriate; no safety code or brake/steering symptom for tow escalation."
     },
-    "priority_rank": 111
+    "priority_rank": 110
   },
   {
     "message_id": "MSG-10263",
@@ -2571,32 +2548,9 @@
       "fix_path": "book_same_day_service",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Truncated advisor note cuts off mid-sentence; no safety code or brake/steering symptom before cutoff, so flagged as soon for same-day service with human advisor review needed."
+      "reasoning": "Advisor note is truncated mid-sentence, so it is treated conservatively as soon/same-day service with human advisor review needed; no safety code or brake/steering symptom before cutoff."
     },
-    "priority_rank": 112
-  },
-  {
-    "message_id": "MSG-10222",
-    "received_at": "2026-11-16T06:21:00",
-    "channel": "mobile_app",
-    "customer_name": "Owen Pritchard",
-    "vehicle_model": "Model X",
-    "model_year": 2024,
-    "vin_last6": "V8PR24",
-    "odometer_km": 29560,
-    "service_center": "San Jose Service Center",
-    "vehicle_alert_code": "NONE",
-    "message_subject": "tyre pressure light on",
-    "message_text": "Tyre pressure light came on this morning after the cold snap, the screen says one wheel is low. Pedal and steering feel completely normal so I think it's just the temperature. Can someone check it when I'm next in?",
-    "triage": {
-      "message_id": "MSG-10222",
-      "urgency_tag": "soon",
-      "fix_path": "book_same_day_service",
-      "triggered_by_alert_code": false,
-      "triggered_by_hidden_rule": false,
-      "reasoning": "tyre pressure light on after cold snap, one wheel low, pedal and steering normal"
-    },
-    "priority_rank": 113
+    "priority_rank": 111
   },
   {
     "message_id": "MSG-10001",
@@ -2617,9 +2571,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Wiper grinding/streaking is a non-safety nuisance; routine queue."
+      "reasoning": "Windshield wiper grinding noise and streaking are non-safety issues; no alert code or brake/steering degradation symptoms present."
     },
-    "priority_rank": 114
+    "priority_rank": 112
   },
   {
     "message_id": "MSG-10294",
@@ -2640,9 +2594,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Infotainment screen rebooting is a non-safety glitch and no safety alert code is present."
+      "reasoning": "Intermittent screen rebooting is an infotainment glitch; rule 4 keeps it routine without a safety code."
     },
-    "priority_rank": 115
+    "priority_rank": 113
   },
   {
     "message_id": "MSG-10099",
@@ -2663,9 +2617,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Wiper grinding when parking is a non-safety noise; no safety alert code is present."
+      "reasoning": "Wiper grinding non-safety; routine."
     },
-    "priority_rank": 116
+    "priority_rank": 114
   },
   {
     "message_id": "MSG-10199",
@@ -2686,9 +2640,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Wiper streaking/grinding is non-safety; routine service queue."
+      "reasoning": "Wiper streak and grinding noise, non-safety."
     },
-    "priority_rank": 117
+    "priority_rank": 115
   },
   {
     "message_id": "MSG-10295",
@@ -2709,9 +2663,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "A faint rear-seat rattle with normal driving is a non-safety noise concern."
+      "reasoning": "Faint rear seat rattle over bumps is a non-safety noise with no safety code."
     },
-    "priority_rank": 118
+    "priority_rank": 116
   },
   {
     "message_id": "MSG-10051",
@@ -2732,9 +2686,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Wiper skipping/grinding is a non-safety noise/visibility concern with no safety alert code or brake/steering symptom."
+      "reasoning": "Wiper skipping/streaking and parking noise; no safety alert or brake/steering control symptom."
     },
-    "priority_rank": 119
+    "priority_rank": 117
   },
   {
     "message_id": "MSG-10052",
@@ -2755,9 +2709,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Cabin heater slow to warm is a comfort issue; HVAC_w003 is not a confirmed safety alert code."
+      "reasoning": "Cabin heater slow to warm; HVAC issue, no safety concern."
     },
-    "priority_rank": 120
+    "priority_rank": 118
   },
   {
     "message_id": "MSG-10004",
@@ -2778,9 +2732,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Rear wiper stuck/not urgent; non-safety service queue."
+      "reasoning": "Rear wiper stuck is a convenience issue; no alert code or brake/steering degradation symptoms."
     },
-    "priority_rank": 121
+    "priority_rank": 119
   },
   {
     "message_id": "MSG-10201",
@@ -2801,9 +2755,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "non-safety HVAC issue, cabin heat not warming up quickly, no degradation symptoms"
+      "reasoning": "HVAC cabin heat issue is comfort-related, no safety alert or control symptom."
     },
-    "priority_rank": 122
+    "priority_rank": 120
   },
   {
     "message_id": "MSG-10053",
@@ -2824,9 +2778,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Infotainment screen reboot is an infotainment glitch; UI_a004 is not a safety alert code and no brake/steering symptom is described."
+      "reasoning": "Infotainment screen reboot; driver reports not dangerous, no safety code."
     },
-    "priority_rank": 123
+    "priority_rank": 121
   },
   {
     "message_id": "MSG-10026",
@@ -2847,9 +2801,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Wiper blade chatter is non-safety; routine service queue."
+      "reasoning": "Wiper blade chattering/streaking is a non-safety wiper issue with no safety alert code or brake/steering symptom."
     },
-    "priority_rank": 124
+    "priority_rank": 122
   },
   {
     "message_id": "MSG-10104",
@@ -2870,9 +2824,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "HVAC_w003 is not a safety code; no brake/steering symptoms; routine queue."
+      "reasoning": "HVAC_w003 is not a safety code; cabin heating issue is non-safety."
     },
-    "priority_rank": 125
+    "priority_rank": 123
   },
   {
     "message_id": "MSG-10005",
@@ -2893,9 +2847,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "HVAC cabin heating slow; no safety or control issue."
+      "reasoning": "HVAC_w003 not in safety list; cabin heat delay with no other symptoms treated as routine."
     },
-    "priority_rank": 126
+    "priority_rank": 124
   },
   {
     "message_id": "MSG-10054",
@@ -2916,9 +2870,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Sticking rear door handle is a non-safety convenience issue with no safety code or control degradation symptom."
+      "reasoning": "Rear door handle sticking; no safety impact."
     },
-    "priority_rank": 127
+    "priority_rank": 125
   },
   {
     "message_id": "MSG-10298",
@@ -2939,9 +2893,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Wiper streaking is a non-safety visibility maintenance issue and can be handled in the standard queue."
+      "reasoning": "Wiper streaking is a visibility nuisance but a non-safety wiper issue with no safety code."
     },
-    "priority_rank": 128
+    "priority_rank": 126
   },
   {
     "message_id": "MSG-10055",
@@ -2962,9 +2916,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Charge port latch/charging issue is not a confirmed safety alert code and does not describe brake, steering, or vehicle control degradation."
+      "reasoning": "Charge port latch failure; no safety concern."
     },
-    "priority_rank": 129
+    "priority_rank": 127
   },
   {
     "message_id": "MSG-10105",
@@ -2985,9 +2939,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "No alert code; range estimate drop is non-safety; routine."
+      "reasoning": "Range estimate drop after cold snap; no safety alert or physical symptom."
     },
-    "priority_rank": 130
+    "priority_rank": 128
   },
   {
     "message_id": "MSG-10203",
@@ -3008,9 +2962,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "infotainment screen reboot glitch, no safety symptoms"
+      "reasoning": "Touchscreen reboot and media/map dropouts are infotainment/software annoyance, no safety impact."
     },
-    "priority_rank": 131
+    "priority_rank": 129
   },
   {
     "message_id": "MSG-10028",
@@ -3031,9 +2985,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Charge port latch issue is non-safety; routine queue."
+      "reasoning": "Charge port latch sticking is a non-safety convenience issue; the note is complete and no brake/steering symptom is present."
     },
-    "priority_rank": 132
+    "priority_rank": 130
   },
   {
     "message_id": "MSG-10056",
@@ -3054,9 +3008,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Estimated range drop is a battery/range concern with no safety code or physical control symptom."
+      "reasoning": "Range drop report; no immediate safety symptom."
     },
-    "priority_rank": 133
+    "priority_rank": 131
   },
   {
     "message_id": "MSG-10106",
@@ -3077,9 +3031,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "UI_a004 not a safety code; infotainment glitch; routine."
+      "reasoning": "UI_a004 screen freeze/reboot; non-safety infotainment glitch."
     },
-    "priority_rank": 134
+    "priority_rank": 132
   },
   {
     "message_id": "MSG-10007",
@@ -3100,9 +3054,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Charge port latch issue; non-safety, standard queue."
+      "reasoning": "Charge port latch issue not in safety list; no brake/steering degradation symptoms."
     },
-    "priority_rank": 135
+    "priority_rank": 133
   },
   {
     "message_id": "MSG-10029",
@@ -3123,9 +3077,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Infotainment reboot is non-safety; routine queue."
+      "reasoning": "Touchscreen reboot is an infotainment issue; driving controls remained functional and no safety code or physical safety symptom is present."
     },
-    "priority_rank": 136
+    "priority_rank": 134
   },
   {
     "message_id": "MSG-10204",
@@ -3146,9 +3100,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "non-safety clunk over rear right bumps, no degradation symptoms"
+      "reasoning": "No safety alert or control symptom; clunk described as minor and vehicle drives fine."
     },
-    "priority_rank": 137
+    "priority_rank": 135
   },
   {
     "message_id": "MSG-10300",
@@ -3169,9 +3123,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Slow cabin heat is a non-safety HVAC concern suitable for standard queue."
+      "reasoning": "Slow cabin warm-up is an HVAC comfort issue with no safety code or control degradation."
     },
-    "priority_rank": 138
+    "priority_rank": 136
   },
   {
     "message_id": "MSG-10030",
@@ -3192,9 +3146,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "HVAC weak heat is non-safety; routine queue."
+      "reasoning": "Weak cabin heat is a comfort/HVAC issue with no safety alert code or brake/steering symptom."
     },
-    "priority_rank": 139
+    "priority_rank": 137
   },
   {
     "message_id": "MSG-10008",
@@ -3215,9 +3169,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Range drop concern; non-safety, standard queue."
+      "reasoning": "Range drop in cold weather is non-safety; no alert code or physical degradation symptoms."
     },
-    "priority_rank": 140
+    "priority_rank": 138
   },
   {
     "message_id": "MSG-10058",
@@ -3238,9 +3192,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Wiper streaking and parking grind are non-safety wiper noises; WIP_w001 is not a safety alert code."
+      "reasoning": "Wiper streak and parking grinding noise; no safety alert or control issue."
     },
-    "priority_rank": 141
+    "priority_rank": 139
   },
   {
     "message_id": "MSG-10031",
@@ -3261,9 +3215,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Range drop is non-safety; routine queue."
+      "reasoning": "Reduced range estimate is a non-safety efficiency concern with no safety code or physical control degradation described."
     },
-    "priority_rank": 142
+    "priority_rank": 140
   },
   {
     "message_id": "MSG-10108",
@@ -3284,9 +3238,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Wiper chatter is non-safety noise; routine."
+      "reasoning": "Wiper blade chatter on dry glass; non-safety noise."
     },
-    "priority_rank": 143
+    "priority_rank": 141
   },
   {
     "message_id": "MSG-10059",
@@ -3307,9 +3261,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Suspension clunk over bumps is a non-safety noise/complaint with no safety code or brake/steering symptom."
+      "reasoning": "Suspension clunk; car drivable, no warning/safety symptom."
     },
-    "priority_rank": 144
+    "priority_rank": 142
   },
   {
     "message_id": "MSG-10109",
@@ -3330,9 +3284,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Suspension clunk with no warning lights; non-safety; routine."
+      "reasoning": "Suspension clunk over bumps with no warning lights; non-safety."
     },
-    "priority_rank": 145
+    "priority_rank": 143
   },
   {
     "message_id": "MSG-10060",
@@ -3353,9 +3307,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "App login issue is an account/software concern with no safety code or physical control symptom."
+      "reasoning": "App login issue; no vehicle safety concern."
     },
-    "priority_rank": 146
+    "priority_rank": 144
   },
   {
     "message_id": "MSG-10033",
@@ -3376,9 +3330,32 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Charge port door stick is non-safety; routine queue."
+      "reasoning": "Charge port door sticking is a non-safety convenience issue with no safety alert code or brake/steering symptom."
     },
-    "priority_rank": 147
+    "priority_rank": 145
+  },
+  {
+    "message_id": "MSG-10206",
+    "received_at": "2026-11-15T21:06:00",
+    "channel": "mobile_app",
+    "customer_name": "Grace Okonkwo",
+    "vehicle_model": "Model 3",
+    "model_year": 2024,
+    "vin_last6": "D0VY74",
+    "odometer_km": 27560,
+    "service_center": "San Jose Service Center",
+    "vehicle_alert_code": "NONE",
+    "message_subject": "range dropping faster than usual",
+    "message_text": "Range fell about forty km overnight in the cold. I left it at 210 km last night and this morning it only shows around 170. Is that normal for this weather or should I book it in?",
+    "triage": {
+      "message_id": "MSG-10206",
+      "urgency_tag": "routine",
+      "fix_path": "standard_queue_or_self_help",
+      "triggered_by_alert_code": false,
+      "triggered_by_hidden_rule": false,
+      "reasoning": "Range drop in cold weather is likely battery/energy management, no safety concern."
+    },
+    "priority_rank": 146
   },
   {
     "message_id": "MSG-10010",
@@ -3399,9 +3376,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Infotainment screen reboot; non-safety glitch."
+      "reasoning": "Touchscreen reboot while driving not in safety list; no physical degradation symptoms."
     },
-    "priority_rank": 148
+    "priority_rank": 147
   },
   {
     "message_id": "MSG-10034",
@@ -3422,9 +3399,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Stale app location is non-safety; routine queue."
+      "reasoning": "Stale app location is an infotainment/connectivity issue with no safety code or physical safety symptom."
     },
-    "priority_rank": 149
+    "priority_rank": 148
   },
   {
     "message_id": "MSG-10061",
@@ -3445,9 +3422,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Rain sensor chirping is a non-safety noise/electronic concern; no safety code or control degradation is described."
+      "reasoning": "Rain sensor chirping; no safety concern."
     },
-    "priority_rank": 150
+    "priority_rank": 149
   },
   {
     "message_id": "MSG-10207",
@@ -3468,9 +3445,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "charge port latch issue, requires second press, non-safety"
+      "reasoning": "Charge port latch issue is charging/access concern, no safety impact."
     },
-    "priority_rank": 151
+    "priority_rank": 150
   },
   {
     "message_id": "MSG-10035",
@@ -3491,9 +3468,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Wiper arm grinding is non-safety loud noise; routine queue."
+      "reasoning": "Wiper arm grinding is a non-safety wiper noise; WIP_w001 is not a safety alert code and no brake/steering symptom is described."
     },
-    "priority_rank": 152
+    "priority_rank": 151
   },
   {
     "message_id": "MSG-10111",
@@ -3514,9 +3491,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Phone key issue non-safety; routine."
+      "reasoning": "Phone key unlocking issue; non-safety convenience problem."
     },
-    "priority_rank": 153
+    "priority_rank": 152
   },
   {
     "message_id": "MSG-10011",
@@ -3537,9 +3514,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Rear knock; no urgency/safety."
+      "reasoning": "Knock over bumps not described as brake/steering/vehicle control degradation; no alert code."
     },
-    "priority_rank": 154
+    "priority_rank": 153
   },
   {
     "message_id": "MSG-10063",
@@ -3560,9 +3537,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Heater blower whine is a non-safety HVAC noise; HVAC_w003 is not a safety alert code."
+      "reasoning": "HVAC blower whine on defrost; cabin warms normally, no safety concern."
     },
-    "priority_rank": 155
+    "priority_rank": 154
   },
   {
     "message_id": "MSG-10037",
@@ -3583,9 +3560,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Suspension clunk is non-safety; routine queue."
+      "reasoning": "Rear suspension clunk over bumps is a non-safety noise concern; the car drives fine and no brake/steering degradation is described."
     },
-    "priority_rank": 156
+    "priority_rank": 155
   },
   {
     "message_id": "MSG-10113",
@@ -3606,9 +3583,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "HVAC_w003 not safety; fan noise non-safety; routine."
+      "reasoning": "HVAC_w003 fan whine at start; non-safety noise."
     },
-    "priority_rank": 157
+    "priority_rank": 156
   },
   {
     "message_id": "MSG-10209",
@@ -3629,9 +3606,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "phone key pairing issue since update, non-safety"
+      "reasoning": "Phone key pairing issue is app/remote key annoyance, no safety impact."
     },
-    "priority_rank": 158
+    "priority_rank": 157
   },
   {
     "message_id": "MSG-10064",
@@ -3652,9 +3629,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Phone key intermittency is a convenience/access issue with no safety code or brake/steering symptom."
+      "reasoning": "Phone key intermittent unlock; driver says not safety issue, no control degradation."
     },
-    "priority_rank": 159
+    "priority_rank": 158
   },
   {
     "message_id": "MSG-10038",
@@ -3675,9 +3652,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Phone key garage signal issue is non-safety; routine queue."
+      "reasoning": "Phone key not unlocking in the garage is a connectivity/convenience issue with no safety code or physical safety symptom."
     },
-    "priority_rank": 160
+    "priority_rank": 159
   },
   {
     "message_id": "MSG-10065",
@@ -3698,9 +3675,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Dashboard rattle is a non-safety cabin noise with no safety code or control degradation."
+      "reasoning": "Dash rattle on bumps; no safety concern."
     },
-    "priority_rank": 161
+    "priority_rank": 160
   },
   {
     "message_id": "MSG-10210",
@@ -3721,9 +3698,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "non-safety wiper arm grinding noise, no degradation symptoms"
+      "reasoning": "Wiper arm grinding is non-safety loud noise, likely loose mount; routine service."
     },
-    "priority_rank": 162
+    "priority_rank": 161
   },
   {
     "message_id": "MSG-10040",
@@ -3744,9 +3721,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Defrost slow is non-safety; routine queue."
+      "reasoning": "Slow defrost is an HVAC/comfort issue; HVAC_w003 is not a safety alert code and no brake/steering degradation is described."
     },
-    "priority_rank": 163
+    "priority_rank": 162
   },
   {
     "message_id": "MSG-10115",
@@ -3767,9 +3744,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Tyre pressure warning recurring; no safety code; routine."
+      "reasoning": "Recurring tyre pressure warning after topping up; no safety alert or physical symptom."
     },
-    "priority_rank": 164
+    "priority_rank": 163
   },
   {
     "message_id": "MSG-10014",
@@ -3790,9 +3767,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Heater fan noise; HVAC non-safety."
+      "reasoning": "Heater fan whistling not in safety list; cabin warms up fine; no degradation symptoms."
     },
-    "priority_rank": 165
+    "priority_rank": 164
   },
   {
     "message_id": "MSG-10041",
@@ -3813,9 +3790,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Range estimate drop is non-safety; routine queue."
+      "reasoning": "Range estimate concern is a non-safety efficiency question with no safety code or physical control symptom."
     },
-    "priority_rank": 166
+    "priority_rank": 165
   },
   {
     "message_id": "MSG-10075",
@@ -3836,9 +3813,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Wiper streaking and parking grind are non-safety wiper noises; WIP_w001 is not a safety alert code."
+      "reasoning": "Wiper streak and parking grinding noise; no safety alert or control issue."
     },
-    "priority_rank": 167
+    "priority_rank": 166
   },
   {
     "message_id": "MSG-10067",
@@ -3859,9 +3836,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Mileage/account discrepancy is an administrative concern with no safety code or physical control symptom."
+      "reasoning": "Mileage/account check; no safety concern."
     },
-    "priority_rank": 168
+    "priority_rank": 167
   },
   {
     "message_id": "MSG-10125",
@@ -3882,9 +3859,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "WIP_w001 not safety; wiper streaking and grind non-safety; routine."
+      "reasoning": "Wiper streaking and grinding on park (WIP_w001); non-safety noise."
     },
-    "priority_rank": 169
+    "priority_rank": 168
   },
   {
     "message_id": "MSG-10116",
@@ -3905,9 +3882,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "WIP_w001 not a safety code; wiper stop mid-sweep is non-safety functional issue; routine per rules."
+      "reasoning": "Wipers stopped mid-sweep (WIP_w001); not a safety alert code and no brake/steering symptom."
     },
-    "priority_rank": 170
+    "priority_rank": 169
   },
   {
     "message_id": "MSG-10077",
@@ -3928,9 +3905,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "HVAC warming and fan speed issue with a non-safety alert code; no brake, steering, or vehicle control symptoms."
+      "reasoning": "HVAC cabin warming/fan speed issue; non-safety."
     },
-    "priority_rank": 171
+    "priority_rank": 170
   },
   {
     "message_id": "MSG-10015",
@@ -3951,9 +3928,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Wiper grinding/streaking; non-safety noise."
+      "reasoning": "Wiper streaking and grinding noise are non-safety per Rule 4; no alert code in safety list."
     },
-    "priority_rank": 172
+    "priority_rank": 171
   },
   {
     "message_id": "MSG-10042",
@@ -3974,9 +3951,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Wiper streaking is non-safety; routine queue."
+      "reasoning": "Wiper streaking is a non-safety wiper issue; WIP_w001 is not a safety alert code and no brake/steering symptom is present."
     },
-    "priority_rank": 173
+    "priority_rank": 172
   },
   {
     "message_id": "MSG-10126",
@@ -3997,9 +3974,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Non-safety clunk over speed bumps, car drives fine otherwise, no alert code present."
+      "reasoning": "Non-safety alert code NONE; a rear-end clunk over speed bumps is a chassis noise with no brake, steering, or control degradation described. Driver explicitly says no rush, so it goes in the standard queue."
     },
-    "priority_rank": 174
+    "priority_rank": 173
   },
   {
     "message_id": "MSG-10078",
@@ -4020,9 +3997,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Touchscreen reboot while charging is an infotainment issue, not a safety-critical brake, steering, or control symptom."
+      "reasoning": "Infotainment touchscreen reboot during charging; non-safety."
     },
-    "priority_rank": 175
+    "priority_rank": 174
   },
   {
     "message_id": "MSG-10068",
@@ -4043,9 +4020,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Wiper arm stopping mid-sweep is a wiper malfunction/noise concern; WIP_w001 is not a safety alert code and no brake/steering symptom is present."
+      "reasoning": "Wiper arm stuck mid sweep; no safety alert/symptom."
     },
-    "priority_rank": 176
+    "priority_rank": 175
   },
   {
     "message_id": "MSG-10212",
@@ -4066,9 +4043,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "door chime intermittent glitch, non-safety"
+      "reasoning": "Intermittent door chime is cosmetic/electrical annoyance, no safety impact."
     },
-    "priority_rank": 177
+    "priority_rank": 176
   },
   {
     "message_id": "MSG-10128",
@@ -4089,9 +4066,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "HVAC issue, not a safety code, no brake/steering symptoms described."
+      "reasoning": "HVAC_w003 is not on the confirmed safety list and lukewarm cabin heat is a comfort fault with no vehicle control symptoms. Standard queue."
     },
-    "priority_rank": 178
+    "priority_rank": 177
   },
   {
     "message_id": "MSG-10080",
@@ -4112,9 +4089,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Charge port door latch issue is a non-safety convenience item with no alert code and no vehicle control symptoms."
+      "reasoning": "Charge port door latch stuck; non-safety."
     },
-    "priority_rank": 179
+    "priority_rank": 178
   },
   {
     "message_id": "MSG-10129",
@@ -4135,9 +4112,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Rear wiper stops/ jerks, non-safety noise, no alert code present."
+      "reasoning": "WIP_w001 is not a safety code; a rear wiper stopping mid-sweep is a non-safety wiper fault with no braking or steering involvement. Routine."
     },
-    "priority_rank": 180
+    "priority_rank": 179
   },
   {
     "message_id": "MSG-10081",
@@ -4158,9 +4135,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Rear seat rattle over bumps is a non-safety noise; driver is not bothered and requests a routine slot."
+      "reasoning": "Rear seat rattle over bumps; non-safety noise."
     },
-    "priority_rank": 181
+    "priority_rank": 180
   },
   {
     "message_id": "MSG-10213",
@@ -4181,9 +4158,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "rear camera freeze when reversing, non-safety infotainment"
+      "reasoning": "Rear camera freeze is infotainment/camera software issue, no safety impact."
     },
-    "priority_rank": 182
+    "priority_rank": 181
   },
   {
     "message_id": "MSG-10130",
@@ -4204,9 +4181,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Charging door stick, non-safety issue, no alert code present."
+      "reasoning": "Alert code NONE and a sticky charge port latch is a convenience issue only, with no brake, steering, or control symptoms. Standard queue."
     },
-    "priority_rank": 183
+    "priority_rank": 182
   },
   {
     "message_id": "MSG-10131",
@@ -4227,9 +4204,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Touchscreen reboot, brakes and steering feel normal to owner, no safety code present."
+      "reasoning": "UI_a004 is not a confirmed safety code, and the note explicitly states brakes and steering feel normal, so the hidden rule does not apply. Infotainment reboot stays in the standard queue."
     },
-    "priority_rank": 184
+    "priority_rank": 183
   },
   {
     "message_id": "MSG-10070",
@@ -4250,9 +4227,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Frozen climate screen is an infotainment/software glitch; UI_a004 is not a safety alert code and no control degradation is described."
+      "reasoning": "Climate screen freeze; infotainment issue, no safety concern."
     },
-    "priority_rank": 185
+    "priority_rank": 184
   },
   {
     "message_id": "MSG-10118",
@@ -4273,9 +4250,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "App login issue non-safety; routine."
+      "reasoning": "App login loop issue; non-safety software problem."
     },
-    "priority_rank": 186
+    "priority_rank": 185
   },
   {
     "message_id": "MSG-10043",
@@ -4296,9 +4273,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Rear seat heater issue is non-safety; routine queue."
+      "reasoning": "Rear seat heater only warming one side is an HVAC/comfort issue with no safety alert code or physical safety symptom."
     },
-    "priority_rank": 187
+    "priority_rank": 186
   },
   {
     "message_id": "MSG-10017",
@@ -4319,9 +4296,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "App login loop; non-safety IT issue."
+      "reasoning": "App login glitch not a vehicle safety fault; no alert code or degradation symptoms."
     },
-    "priority_rank": 188
+    "priority_rank": 187
   },
   {
     "message_id": "MSG-10214",
@@ -4342,9 +4319,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "roof area rattle at highway speed, non-safety"
+      "reasoning": "Roof area rattle at highway speed is likely panel/road noise, no control symptom."
     },
-    "priority_rank": 189
+    "priority_rank": 188
   },
   {
     "message_id": "MSG-10133",
@@ -4365,9 +4342,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Wiper grinding noise when parking, non-safety, no alert code present."
+      "reasoning": "WIP_w001 is not a safety code and wiper parking noise is a non-safety noise complaint with no control degradation. Routine."
     },
-    "priority_rank": 190
+    "priority_rank": 189
   },
   {
     "message_id": "MSG-10071",
@@ -4388,9 +4365,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Charge port cover not latching is a non-safety body/charging concern with no safety code or brake/steering symptom."
+      "reasoning": "Charge port cover jam; no safety concern."
     },
-    "priority_rank": 191
+    "priority_rank": 190
   },
   {
     "message_id": "MSG-10084",
@@ -4411,9 +4388,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Highway tyre hum is a non-safety noise with no warnings and no brake, steering, or control symptoms."
+      "reasoning": "Tyre hum likely road surface; routine booked check."
     },
-    "priority_rank": 192
+    "priority_rank": 191
   },
   {
     "message_id": "MSG-10134",
@@ -4434,9 +4411,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Range dropped overnight in cold weather, non-safety concern, no alert code present."
+      "reasoning": "Alert code NONE; a cold-weather range drop of about 40 km is an efficiency question, not a brake, steering, or control symptom. Standard queue."
     },
-    "priority_rank": 193
+    "priority_rank": 192
   },
   {
     "message_id": "MSG-10044",
@@ -4457,9 +4434,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Dash rattle is non-safety; routine queue."
+      "reasoning": "Dashboard rattle is a non-safety cabin noise concern; the car otherwise drives normally and no safety code is present."
     },
-    "priority_rank": 194
+    "priority_rank": 193
   },
   {
     "message_id": "MSG-10085",
@@ -4480,9 +4457,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Charge port latch sticking is a non-safety convenience issue; CP_a004 is not a confirmed safety alert code."
+      "reasoning": "Charge port latch sticks; non-safety."
     },
-    "priority_rank": 195
+    "priority_rank": 194
   },
   {
     "message_id": "MSG-10150",
@@ -4503,9 +4480,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Wiper arm clunk when returning to park, non-safety, no alert code present."
+      "reasoning": "WIP_w001 is not a safety code and a wiper arm clunk with visibility unaffected is a non-safety noise. Routine."
     },
-    "priority_rank": 196
+    "priority_rank": 195
   },
   {
     "message_id": "MSG-10136",
@@ -4526,9 +4503,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Phone key not unlocking door, non-safety issue, no alert code present."
+      "reasoning": "Alert code NONE; intermittent phone key unlocking with the fob as backup is a connectivity convenience issue with no safety symptoms. Standard queue."
     },
-    "priority_rank": 197
+    "priority_rank": 196
   },
   {
     "message_id": "MSG-10215",
@@ -4549,9 +4526,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "HVAC_w003 code but not safety-related; rear seat heater malfunction, non-safety"
+      "reasoning": "Rear seat heater not working is HVAC comfort/feature issue, no safety impact."
     },
-    "priority_rank": 198
+    "priority_rank": 197
   },
   {
     "message_id": "MSG-10086",
@@ -4572,9 +4549,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Overnight range drop with no alert code and no brake, steering, or control symptoms; likely weather-related and non-safety."
+      "reasoning": "Range drop possibly cold weather; no safety symptom."
     },
-    "priority_rank": 199
+    "priority_rank": 198
   },
   {
     "message_id": "MSG-10072",
@@ -4595,9 +4572,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Highway range drop concern is a battery/range issue with no safety code or physical control symptom."
+      "reasoning": "Range drop concern; no immediate safety symptom."
     },
-    "priority_rank": 200
+    "priority_rank": 199
   },
   {
     "message_id": "MSG-10137",
@@ -4618,9 +4595,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Blower fan whine in dash, non-safety HVAC noise, no alert code present."
+      "reasoning": "HVAC_w003 is not a confirmed safety code and a blower fan whine at max heat with normal heating is a non-safety noise. Routine fan check."
     },
-    "priority_rank": 201
+    "priority_rank": 200
   },
   {
     "message_id": "MSG-10138",
@@ -4641,9 +4618,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Bouncy ride, no brake/steering/vehicle control degradation symptoms per rule list, no alert code."
+      "reasoning": "Alert code NONE; bouncy ride quality on a new vehicle with brakes explicitly reported as completely normal is a comfort/suspension complaint. Standard queue."
     },
-    "priority_rank": 202
+    "priority_rank": 201
   },
   {
     "message_id": "MSG-10046",
@@ -4664,9 +4641,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "App login issue is non-safety; routine queue."
+      "reasoning": "App login/password issue is an infotainment/connectivity concern with no safety code or physical safety symptom."
     },
-    "priority_rank": 203
+    "priority_rank": 202
   },
   {
     "message_id": "MSG-10088",
@@ -4687,9 +4664,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Boot area clunk over speed bumps is a non-safety noise with no warnings and no vehicle control symptoms."
+      "reasoning": "Rear boot clunk over bumps; non-safety noise."
     },
-    "priority_rank": 204
+    "priority_rank": 203
   },
   {
     "message_id": "MSG-10139",
@@ -4710,9 +4687,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Charge port warning, non-safety issue, no alert code present."
+      "reasoning": "CP_a004 is not on the confirmed safety list and charging still starts, so this is a charge port warning nuisance with no brake, steering, or control degradation. Routine."
     },
-    "priority_rank": 205
+    "priority_rank": 204
   },
   {
     "message_id": "MSG-10019",
@@ -4733,9 +4710,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Key card pairing; non-safety."
+      "reasoning": "Key fob/pairing issue not in safety list; no brake/steering degradation symptoms."
     },
-    "priority_rank": 206
+    "priority_rank": 205
   },
   {
     "message_id": "MSG-10152",
@@ -4756,32 +4733,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "No safety alert code; noise over speed bumps is a non-safety noise."
+      "reasoning": "Low-speed clunk over speed bumps is a non-safety noise with no alert code and no brake, steering, or vehicle control degradation described."
     },
-    "priority_rank": 207
-  },
-  {
-    "message_id": "MSG-10216",
-    "received_at": "2026-11-16T01:09:00",
-    "channel": "phone",
-    "customer_name": "Derek Ong",
-    "vehicle_model": "Model X",
-    "model_year": 2019,
-    "vin_last6": "M3CZ28",
-    "odometer_km": 118400,
-    "service_center": "Sacramento Service Center",
-    "vehicle_alert_code": "CP_a004",
-    "message_subject": "charge flap sticks open",
-    "message_text": "Advisor note: charge flap sticks open after a charge and owner says the flap needs a second push to close, it has happened three times this week and the owner says the",
-    "triage": {
-      "message_id": "MSG-10216",
-      "urgency_tag": "routine",
-      "fix_path": "standard_queue_or_self_help",
-      "triggered_by_alert_code": false,
-      "triggered_by_hidden_rule": false,
-      "reasoning": "charge flap sticks open after charge, needs second push, non-safety"
-    },
-    "priority_rank": 208
+    "priority_rank": 206
   },
   {
     "message_id": "MSG-10089",
@@ -4802,9 +4756,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Wiper grinding when parked is a non-safety noise; WIP_w001 is not a confirmed safety alert code and wipers function when running."
+      "reasoning": "Wiper arm grinding non-safety; routine."
     },
-    "priority_rank": 209
+    "priority_rank": 207
   },
   {
     "message_id": "MSG-10120",
@@ -4825,9 +4779,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Rear seat rattle non-safety; routine."
+      "reasoning": "Rattle from rear seat area over bumps; non-safety noise."
     },
-    "priority_rank": 210
+    "priority_rank": 208
   },
   {
     "message_id": "MSG-10047",
@@ -4848,9 +4802,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Charge port latch slow is non-safety; routine queue."
+      "reasoning": "Charge port latch slow to release is a non-safety convenience issue with no safety alert code or brake/steering symptom."
     },
-    "priority_rank": 211
+    "priority_rank": 209
   },
   {
     "message_id": "MSG-10090",
@@ -4871,9 +4825,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Heater smell on startup is a non-safety HVAC issue; cabin heat works normally afterward and there are no brake or steering symptoms."
+      "reasoning": "Heater burnt smell; non-safety."
     },
-    "priority_rank": 212
+    "priority_rank": 210
   },
   {
     "message_id": "MSG-10141",
@@ -4894,9 +4848,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Range short on highway trips, non-safety concern, no alert code present."
+      "reasoning": "Alert code NONE; short highway range relative to expectation is a battery efficiency question with no control symptoms. Standard queue."
     },
-    "priority_rank": 213
+    "priority_rank": 211
   },
   {
     "message_id": "MSG-10142",
@@ -4917,9 +4871,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Wiper blade streaking, non-safety, no alert code present."
+      "reasoning": "WIP_w001 is not a safety code and streaking wiper blades are a non-safety wear item. Routine blade replacement."
     },
-    "priority_rank": 214
+    "priority_rank": 212
   },
   {
     "message_id": "MSG-10020",
@@ -4940,9 +4894,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Light dashboard rattle; no urgency/safety."
+      "reasoning": "Dashboard rattle on rough roads not described as brake/steering degradation; no alert code."
     },
-    "priority_rank": 215
+    "priority_rank": 213
   },
   {
     "message_id": "MSG-10155",
@@ -4963,9 +4917,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "HVAC_w003 is not a safety code; cabin heat delay is a comfort issue."
+      "reasoning": "HVAC_w003 is not a confirmed safety code; weak cabin heat is a comfort issue, not a brake, steering, or vehicle control safety symptom."
     },
-    "priority_rank": 216
+    "priority_rank": 214
   },
   {
     "message_id": "MSG-10217",
@@ -4986,9 +4940,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "app password glitch after update, non-safety"
+      "reasoning": "App password prompt issue is software/account annoyance, no safety impact."
     },
-    "priority_rank": 217
+    "priority_rank": 215
   },
   {
     "message_id": "MSG-10143",
@@ -5009,9 +4963,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "App login failing, non-safety glitch, no alert code present."
+      "reasoning": "UI_a004 is not a confirmed safety code and an app login loop is a software/account issue, not a physical vehicle control symptom. Standard queue or account support."
     },
-    "priority_rank": 218
+    "priority_rank": 216
   },
   {
     "message_id": "MSG-10092",
@@ -5032,9 +4986,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Phone key pairing issue is a non-safety convenience item; the car drives normally once unlocked."
+      "reasoning": "Phone key not unlocking; non-safety."
     },
-    "priority_rank": 219
+    "priority_rank": 217
   },
   {
     "message_id": "MSG-10074",
@@ -5055,9 +5009,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Front-end thump over expansion joints is a suspension noise concern; the driver explicitly reports normal tracking, braking, and steering, with no safety code."
+      "reasoning": "Suspension thump; car tracks/brakes/turns normally, no safety symptom."
     },
-    "priority_rank": 220
+    "priority_rank": 218
   },
   {
     "message_id": "MSG-10156",
@@ -5078,9 +5032,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "UI_a004 is not a safety code; screen reboot is an infotainment glitch."
+      "reasoning": "UI_a004 is not a confirmed safety code; touchscreen rebooting and music dropout are infotainment glitches, classed as non-safety."
     },
-    "priority_rank": 221
+    "priority_rank": 219
   },
   {
     "message_id": "MSG-10094",
@@ -5101,9 +5055,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "App login failure is a non-safety digital/account issue with no vehicle safety implications."
+      "reasoning": "Owner app login failure; non-safety."
     },
-    "priority_rank": 222
+    "priority_rank": 220
   },
   {
     "message_id": "MSG-10095",
@@ -5124,9 +5078,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Front suspension clunk over potholes with normal steering and driving is a non-safety noise, not a steering degradation symptom."
+      "reasoning": "Front suspension clunk; no control issue."
     },
-    "priority_rank": 223
+    "priority_rank": 221
   },
   {
     "message_id": "MSG-10145",
@@ -5147,9 +5101,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Rear seat rattle over rough roads, non-safety, no warning lights or brake/steering symptoms."
+      "reasoning": "Alert code NONE; a rear seat area rattle is a cabin noise with the car drivable and no warning lights, so it stays routine."
     },
-    "priority_rank": 224
+    "priority_rank": 222
   },
   {
     "message_id": "MSG-10121",
@@ -5170,9 +5124,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Charging stops at 80% non-safety; routine."
+      "reasoning": "Charging stops at 80%; non-safety charging behavior."
     },
-    "priority_rank": 225
+    "priority_rank": 223
   },
   {
     "message_id": "MSG-10159",
@@ -5193,9 +5147,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Dashboard rattle on rough roads is a non-safety noise."
+      "reasoning": "Dashboard rattle on rough roads is a non-safety cabin noise with no alert code or control degradation."
     },
-    "priority_rank": 226
+    "priority_rank": 224
   },
   {
     "message_id": "MSG-10146",
@@ -5216,9 +5170,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Musty cabin smell, non-safety issue, no alert code present."
+      "reasoning": "HVAC_w003 is not a safety code and a musty vent smell is a comfort/filter issue with no control degradation. Routine."
     },
-    "priority_rank": 227
+    "priority_rank": 225
   },
   {
     "message_id": "MSG-10097",
@@ -5239,9 +5193,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Cabin fan rattling at high speed is a non-safety noise with no brake, steering, or control symptoms."
+      "reasoning": "Cabin fan rattling; non-safety."
     },
-    "priority_rank": 228
+    "priority_rank": 226
   },
   {
     "message_id": "MSG-10175",
@@ -5262,9 +5216,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "HVAC_w003 is not a safety code; cabin heat issue at highway speeds is a comfort concern."
+      "reasoning": "HVAC_w003 is not a confirmed safety code; lukewarm heater at highway speeds is a comfort/non-safety issue."
     },
-    "priority_rank": 229
+    "priority_rank": 227
   },
   {
     "message_id": "MSG-10225",
@@ -5285,9 +5239,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "non-safety wiper arm grinding sound when parking, wiper still functions"
+      "reasoning": "Wiper arm grinding is non-safety loud noise; routine check."
     },
-    "priority_rank": 230
+    "priority_rank": 228
   },
   {
     "message_id": "MSG-10161",
@@ -5308,9 +5262,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Range reduction in cold weather is expected behavior, not a safety issue."
+      "reasoning": "Reduced range estimate in cold weather is a non-safety operational question with no alert code or vehicle control symptom."
     },
-    "priority_rank": 231
+    "priority_rank": 229
   },
   {
     "message_id": "MSG-10098",
@@ -5331,9 +5285,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Charge port flap not opening reliably is a non-safety convenience issue; CP_a004 is not a confirmed safety alert code."
+      "reasoning": "Charge port flap won't open; non-safety."
     },
-    "priority_rank": 232
+    "priority_rank": 230
   },
   {
     "message_id": "MSG-10147",
@@ -5354,9 +5308,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Seat heater stuck, non-safety issue, no alert code present."
+      "reasoning": "Alert code NONE; a seat heater stuck on is a comfort fault and does not match any brake, steering, or vehicle control degradation symptom. Standard queue."
     },
-    "priority_rank": 233
+    "priority_rank": 231
   },
   {
     "message_id": "MSG-10162",
@@ -5377,9 +5331,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Wiper streaking is a maintenance item, not a safety concern."
+      "reasoning": "Wiper streaking is a non-safety wiper issue; WIP_w001 is not a confirmed safety code."
     },
-    "priority_rank": 234
+    "priority_rank": 232
   },
   {
     "message_id": "MSG-10177",
@@ -5400,9 +5354,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Phone key pairing issue is non-safety infotainment/access issue; routine queue."
+      "reasoning": "Phone key pairing issue, non-safety infotainment."
     },
-    "priority_rank": 235
+    "priority_rank": 233
   },
   {
     "message_id": "MSG-10148",
@@ -5423,9 +5377,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Delivery screen setup question, non-safety, no alert code present."
+      "reasoning": "Alert code NONE; this is a delivery walkthrough question about profile setup with no vehicle fault reported. Self-help or standard queue."
     },
-    "priority_rank": 236
+    "priority_rank": 234
   },
   {
     "message_id": "MSG-10227",
@@ -5446,9 +5400,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "HVAC heating issue, no safety codes or brake/steering symptoms described. Routine service."
+      "reasoning": "Cabin heating issue, non‑safety, no alert code, not urgent."
     },
-    "priority_rank": 237
+    "priority_rank": 235
   },
   {
     "message_id": "MSG-10023",
@@ -5469,9 +5423,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Range drop in cold; non-safety."
+      "reasoning": "Range drop in cold weather is non-safety; no alert code or physical degradation symptoms."
     },
-    "priority_rank": 238
+    "priority_rank": 236
   },
   {
     "message_id": "MSG-10164",
@@ -5492,9 +5446,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Charge port latch issue (CP_a004) is not a safety code; no brake/steering symptoms."
+      "reasoning": "Charge port latch issue is non-safety; CP_a004 is not a confirmed safety code."
     },
-    "priority_rank": 239
+    "priority_rank": 237
   },
   {
     "message_id": "MSG-10179",
@@ -5515,9 +5469,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Charge port door sticking but charging fine is non-safety; routine service queue."
+      "reasoning": "Charge port door sticking, no safety impact."
     },
-    "priority_rank": 240
+    "priority_rank": 238
   },
   {
     "message_id": "MSG-10228",
@@ -5538,9 +5492,32 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Charge port latch mechanism, no safety codes or degradation symptoms. Routine."
+      "reasoning": "Charge port latch issue, non‑safety, manageable, no urgency."
     },
-    "priority_rank": 241
+    "priority_rank": 239
+  },
+  {
+    "message_id": "MSG-10165",
+    "received_at": "2026-11-16T02:55:00",
+    "channel": "mobile_app",
+    "customer_name": "Dorothy Ferris",
+    "vehicle_model": "Model 3",
+    "model_year": 2019,
+    "vin_last6": "2BZ044",
+    "odometer_km": 126418,
+    "service_center": "Sacramento Service Center",
+    "vehicle_alert_code": "NONE",
+    "message_subject": "quick question about a noise",
+    "message_text": "Hi there, sorry to bother you. There's a grinding noise from the front wheels when I'm stopped at the lights, and it stops once I move off again. It's been happening for about a week. No warning lights on screen. Thanks so much.",
+    "triage": {
+      "message_id": "MSG-10165",
+      "urgency_tag": "routine",
+      "fix_path": "standard_queue_or_self_help",
+      "triggered_by_alert_code": false,
+      "triggered_by_hidden_rule": false,
+      "reasoning": "Grinding noise from front wheels while stopped at lights is described as a noise issue with no warning lights and no brake pedal degradation or pulling under braking described."
+    },
+    "priority_rank": 240
   },
   {
     "message_id": "MSG-10166",
@@ -5561,9 +5538,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Wiper grinding noise is a non-safety wiper issue."
+      "reasoning": "Wiper grinding noise is explicitly a non-safety noise per the rules; no safety code is present."
     },
-    "priority_rank": 242
+    "priority_rank": 241
   },
   {
     "message_id": "MSG-10181",
@@ -5584,9 +5561,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Rear suspension clunk over bumps with normal driving is non-safety; routine queue."
+      "reasoning": "Rear suspension clunk, no handling change."
     },
-    "priority_rank": 243
+    "priority_rank": 242
   },
   {
     "message_id": "MSG-10167",
@@ -5607,9 +5584,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "HVAC_w003 is not a safety code; slow cabin heat is a comfort issue."
+      "reasoning": "HVAC_w003 is not a confirmed safety code; slow cabin heat is a comfort/non-safety issue."
     },
-    "priority_rank": 244
+    "priority_rank": 243
   },
   {
     "message_id": "MSG-10182",
@@ -5630,9 +5607,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Wiper arm grinding noise is non-safety; routine service queue."
+      "reasoning": "Wiper arm grinding noise, non-safety."
     },
-    "priority_rank": 245
+    "priority_rank": 244
   },
   {
     "message_id": "MSG-10220",
@@ -5653,9 +5630,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "screen brightness flickers at night, not dangerous, just annoying"
+      "reasoning": "Screen brightness flicker is cosmetic/annoyance, no safety impact."
     },
-    "priority_rank": 246
+    "priority_rank": 245
   },
   {
     "message_id": "MSG-10231",
@@ -5676,9 +5653,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Touchscreen reboot with map disappearing mid-route, no safety codes or brake/steering degradation. Routine."
+      "reasoning": "Touchscreen reboot, non‑safety UI issue, not urgent."
     },
-    "priority_rank": 247
+    "priority_rank": 246
   },
   {
     "message_id": "MSG-10168",
@@ -5699,9 +5676,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "App login failure (UI_a004) does not affect vehicle safety."
+      "reasoning": "App login failure is a non-safety connectivity/UI issue; UI_a004 is not a confirmed safety code."
     },
-    "priority_rank": 248
+    "priority_rank": 247
   },
   {
     "message_id": "MSG-10232",
@@ -5722,9 +5699,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Cold weather range reduction estimate, no warning lights or brake/steering symptoms. Routine."
+      "reasoning": "Range drop on cold mornings, non‑safety battery concern, no urgency."
     },
-    "priority_rank": 249
+    "priority_rank": 248
   },
   {
     "message_id": "MSG-10184",
@@ -5745,9 +5722,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Slow front defrost is HVAC comfort issue, not safety; routine queue."
+      "reasoning": "Defrost slow, HVAC non-safety."
     },
-    "priority_rank": 250
+    "priority_rank": 249
   },
   {
     "message_id": "MSG-10122",
@@ -5768,9 +5745,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Wiper motor hum non-safety noise; routine."
+      "reasoning": "Wiper motor humming when dry; non-safety noise."
     },
-    "priority_rank": 251
+    "priority_rank": 250
   },
   {
     "message_id": "MSG-10251",
@@ -5791,9 +5768,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Non-safety charge port alert (CP_a004) with no brake, steering, or vehicle control degradation symptoms."
+      "reasoning": "Charge port latch/charging issue with no safety alert code and no brake, steering, or vehicle-control symptom."
     },
-    "priority_rank": 252
+    "priority_rank": 251
   },
   {
     "message_id": "MSG-10252",
@@ -5814,9 +5791,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Non-safety wiper grinding noise and streaking; no safety alert code and no brake/steering control issue."
+      "reasoning": "Wiper arm grinding is a non-safety noise/visibility concern; no safety code or brake/steering symptom."
     },
-    "priority_rank": 253
+    "priority_rank": 252
   },
   {
     "message_id": "MSG-10170",
@@ -5837,9 +5814,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Vehicle pulls gently to the right on straight road; not under braking and no heavy steering or loss of assist reported."
+      "reasoning": "Gentle pull on a straight, flat road with hands off is not described as pulling under braking or heavy/stiff steering; no alert code or hidden safety symptom is present."
     },
-    "priority_rank": 254
+    "priority_rank": 253
   },
   {
     "message_id": "MSG-10186",
@@ -5860,9 +5837,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Battery range drop with normal charging/drive is non-safety; routine queue."
+      "reasoning": "Range drop overnight, no safety symptoms."
     },
-    "priority_rank": 255
+    "priority_rank": 254
   },
   {
     "message_id": "MSG-10171",
@@ -5883,9 +5860,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Rear suspension clunk over bumps with no warnings; non-safety noise."
+      "reasoning": "Rear suspension clunk over potholes is a non-safety noise with no warnings or control degradation."
     },
-    "priority_rank": 256
+    "priority_rank": 255
   },
   {
     "message_id": "MSG-10235",
@@ -5906,9 +5883,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Wiper streaking, no safety codes or brake/steering degradation symptoms. Per rule 4, non-safety wiper issue is routine."
+      "reasoning": "Wiper streaking, non‑safety, no urgency."
     },
-    "priority_rank": 257
+    "priority_rank": 256
   },
   {
     "message_id": "MSG-10254",
@@ -5929,9 +5906,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Non-safety HVAC alert (HVAC_w003) for weak cabin heat; comfort issue only, no brake/steering symptom."
+      "reasoning": "HVAC warning and weak cabin heat are not safety alert codes and do not describe brake, steering, or vehicle-control degradation."
     },
-    "priority_rank": 258
+    "priority_rank": 257
   },
   {
     "message_id": "MSG-10188",
@@ -5952,9 +5929,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Touchscreen reboot is non-safety infotainment glitch; routine queue."
+      "reasoning": "Touchscreen reboot, infotainment glitch."
     },
-    "priority_rank": 259
+    "priority_rank": 258
   },
   {
     "message_id": "MSG-10236",
@@ -5975,9 +5952,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Rear clunk over bumps, no safety codes or listed brake/steering degradation symptoms. Routine."
+      "reasoning": "Clunk over bumps, non‑safety suspension noise, not urgent."
     },
-    "priority_rank": 260
+    "priority_rank": 259
   },
   {
     "message_id": "MSG-10255",
@@ -5998,32 +5975,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Non-safety UI alert (UI_a004) for touchscreen rebooting; no safety code or vehicle control degradation."
+      "reasoning": "Infotainment reboot issue with no safety code and no brake, steering, or vehicle-control symptom."
     },
-    "priority_rank": 261
-  },
-  {
-    "message_id": "MSG-10256",
-    "received_at": "2026-11-16T04:02:00",
-    "channel": "mobile_app",
-    "customer_name": "Lucia Fernandes",
-    "vehicle_model": "Model X",
-    "model_year": 2021,
-    "vin_last6": "6GM290",
-    "odometer_km": 83015,
-    "service_center": "San Jose Service Center",
-    "vehicle_alert_code": "WIP_w001",
-    "message_subject": "wipers stop mid sweep",
-    "message_text": "Front wipers keep stopping halfway across the glass when the rain gets heavy and then they jump back to the park spot. I have to hit the stalk again to get them going. Can someone look at this before the next storm?",
-    "triage": {
-      "message_id": "MSG-10256",
-      "urgency_tag": "routine",
-      "fix_path": "standard_queue_or_self_help",
-      "triggered_by_alert_code": false,
-      "triggered_by_hidden_rule": false,
-      "reasoning": "Non-safety wiper alert (WIP_w001) for wipers stopping mid-sweep; visibility inconvenience but not brake/steering control failure."
-    },
-    "priority_rank": 262
+    "priority_rank": 260
   },
   {
     "message_id": "MSG-10173",
@@ -6044,9 +5998,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Charging stopped at 60% with no warning; not a safety issue."
+      "reasoning": "Charging stopped overnight with no warning; non-safety charging issue with no alert code."
     },
-    "priority_rank": 263
+    "priority_rank": 261
   },
   {
     "message_id": "MSG-10190",
@@ -6067,9 +6021,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Wiper streaking is non-safety; routine service queue."
+      "reasoning": "Wiper streak, non-safety."
     },
-    "priority_rank": 264
+    "priority_rank": 262
   },
   {
     "message_id": "MSG-10257",
@@ -6090,9 +6044,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Non-safety phone key unlocking issue; no alert code and no brake/steering symptom."
+      "reasoning": "Phone key intermittent unlock issue with no safety code and no brake, steering, or vehicle-control symptom."
     },
-    "priority_rank": 265
+    "priority_rank": 263
   },
   {
     "message_id": "MSG-10238",
@@ -6113,9 +6067,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Home charging slower than usual, no warning lights or brake/steering symptoms. Routine."
+      "reasoning": "Home charging slower, non‑safety, no urgency."
     },
-    "priority_rank": 266
+    "priority_rank": 264
   },
   {
     "message_id": "MSG-10191",
@@ -6136,9 +6090,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Charge port latch release issue is non-safety; routine queue."
+      "reasoning": "Charge port latch stuck, charging still works."
     },
-    "priority_rank": 267
+    "priority_rank": 265
   },
   {
     "message_id": "MSG-10258",
@@ -6159,9 +6113,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Non-safety app login loop after update; no alert code and no vehicle control issue."
+      "reasoning": "App login loop is an infotainment/software issue with no safety code or physical control symptom."
     },
-    "priority_rank": 268
+    "priority_rank": 266
   },
   {
     "message_id": "MSG-10239",
@@ -6182,9 +6136,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Phone key connectivity issue, no safety codes or physical degradation symptoms. Routine."
+      "reasoning": "Phone key unlock issue, non‑safety, not urgent."
     },
-    "priority_rank": 269
+    "priority_rank": 267
   },
   {
     "message_id": "MSG-10192",
@@ -6205,9 +6159,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Front suspension clunk on tight turns with normal brakes/steering is non-safety; routine queue."
+      "reasoning": "Front left clunk on tight turns, brakes and steering normal."
     },
-    "priority_rank": 270
+    "priority_rank": 268
   },
   {
     "message_id": "MSG-10260",
@@ -6228,9 +6182,32 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Non-safety faint clunk over speed bumps on a new car; no brake/steering degradation described."
+      "reasoning": "Faint low-speed clunk over speed bumps with no warning and no brake, steering, or vehicle-control degradation symptom."
     },
-    "priority_rank": 271
+    "priority_rank": 269
+  },
+  {
+    "message_id": "MSG-10241",
+    "received_at": "2026-11-16T04:33:00",
+    "channel": "phone",
+    "customer_name": "Dee Ann Walsh",
+    "vehicle_model": "Model S",
+    "model_year": 2019,
+    "vin_last6": "Q24GT8",
+    "odometer_km": 126400,
+    "service_center": "Sacramento Service Center",
+    "vehicle_alert_code": "NONE",
+    "message_subject": "advisor note hum from rear",
+    "message_text": "Advisor note Owner reports hum from rear wheels at highway speed around 100 km/h. Says it began after the last tyre rotation and it stays steady rather than pulsing. Asked us to check the rear wheel bearings when",
+    "triage": {
+      "message_id": "MSG-10241",
+      "urgency_tag": "routine",
+      "fix_path": "standard_queue_or_self_help",
+      "triggered_by_alert_code": false,
+      "triggered_by_hidden_rule": false,
+      "reasoning": "Hum from rear wheels, non‑safety mechanical noise, schedule check."
+    },
+    "priority_rank": 270
   },
   {
     "message_id": "MSG-10261",
@@ -6251,9 +6228,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Non-safety range drop in cold weather; no alert code and no brake/steering symptom."
+      "reasoning": "Cold-weather range drop with normal charging and no safety code or control symptom."
     },
-    "priority_rank": 272
+    "priority_rank": 271
   },
   {
     "message_id": "MSG-10194",
@@ -6274,9 +6251,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Battery range estimate drop with normal charging/drive is non-safety; routine queue."
+      "reasoning": "Range estimate drop, no safety symptoms."
     },
-    "priority_rank": 273
+    "priority_rank": 272
   },
   {
     "message_id": "MSG-10221",
@@ -6297,9 +6274,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "washer nozzle sprays on bonnet instead of windscreen, non-safety"
+      "reasoning": "Washer nozzle aiming issue is maintenance/cleaning, no safety impact."
     },
-    "priority_rank": 274
+    "priority_rank": 273
   },
   {
     "message_id": "MSG-10242",
@@ -6320,9 +6297,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Wiper grinding noise, explicitly covered by rule 4 as non-safety noise, kept in 'routine' with standard service path."
+      "reasoning": "Wiper grinding noise, non‑safety, no urgency."
     },
-    "priority_rank": 275
+    "priority_rank": 274
   },
   {
     "message_id": "MSG-10195",
@@ -6343,9 +6320,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Faint hum at higher speed is non-safety; routine queue."
+      "reasoning": "Faint hum at speed, car drives fine."
     },
-    "priority_rank": 276
+    "priority_rank": 275
   },
   {
     "message_id": "MSG-10244",
@@ -6366,9 +6343,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Weak cabin heat, no safety codes or brake/steering degradation symptoms. Routine."
+      "reasoning": "Cabin heat weak, non‑safety HVAC issue, not urgent."
     },
-    "priority_rank": 277
+    "priority_rank": 276
   },
   {
     "message_id": "MSG-10264",
@@ -6389,9 +6366,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Non-safety HVAC alert (HVAC_w003) for heater fan rattle; cabin still warms normally, no brake/steering issue."
+      "reasoning": "Heater fan rattle is a non-safety noise/HVAC concern; no safety code or brake/steering symptom."
     },
-    "priority_rank": 278
+    "priority_rank": 277
   },
   {
     "message_id": "MSG-10197",
@@ -6412,9 +6389,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Cabin heat cutting out is HVAC issue, not safety; routine queue."
+      "reasoning": "Cabin heat cuts out at low speed, HVAC non-safety."
     },
-    "priority_rank": 279
+    "priority_rank": 278
   },
   {
     "message_id": "MSG-10273",
@@ -6435,9 +6412,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Non-safety HVAC alert (HVAC_w003) for rear heat not reaching one side; front heat works, no brake/steering issue."
+      "reasoning": "Rear HVAC uneven heat is a comfort issue with no safety code and no brake, steering, or vehicle-control symptom."
     },
-    "priority_rank": 280
+    "priority_rank": 279
   },
   {
     "message_id": "MSG-10266",
@@ -6458,9 +6435,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Non-safety wiper blade squeak; no alert code and no brake/steering control degradation."
+      "reasoning": "Wiper blade squeak/skip is a non-safety noise/visibility concern with no safety code or control symptom."
     },
-    "priority_rank": 281
+    "priority_rank": 280
   },
   {
     "message_id": "MSG-10246",
@@ -6481,9 +6458,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "App login loop and phone key issues, no safety codes or physical degradation. Routine."
+      "reasoning": "App login loop, non‑safety UI issue, not urgent."
     },
-    "priority_rank": 282
+    "priority_rank": 281
   },
   {
     "message_id": "MSG-10267",
@@ -6504,9 +6481,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Non-safety coolant smell from vents; no alert code and no listed brake/steering/control degradation symptom."
+      "reasoning": "Coolant smell from vents with no warning code and normal driving; no brake, steering, or vehicle-control degradation symptom."
     },
-    "priority_rank": 283
+    "priority_rank": 282
   },
   {
     "message_id": "MSG-10275",
@@ -6527,9 +6504,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Non-safety UI alert (UI_a004) for touchscreen rebooting while driving; no safety code or brake/steering symptom."
+      "reasoning": "Touchscreen rebooting while driving is an infotainment glitch with no safety code and no brake, steering, or vehicle-control symptom."
     },
-    "priority_rank": 284
+    "priority_rank": 283
   },
   {
     "message_id": "MSG-10268",
@@ -6550,9 +6527,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Non-safety bouncy ride after pothole; no alert code and no brake/steering degradation described."
+      "reasoning": "Bouncy ride after pothole is a suspension concern with no safety code and no brake/steering degradation symptom."
     },
-    "priority_rank": 285
+    "priority_rank": 284
   },
   {
     "message_id": "MSG-10270",
@@ -6573,9 +6550,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Non-safety charge port alert (CP_a004) for stuck charge flap; no brake/steering symptom."
+      "reasoning": "Charge port flap stuck half open is a charging hardware issue with no safety code or brake/steering symptom."
     },
-    "priority_rank": 286
+    "priority_rank": 285
   },
   {
     "message_id": "MSG-10271",
@@ -6596,9 +6573,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Non-safety UI alert (UI_a004) for car showing offline in app; key card still works, no safety code."
+      "reasoning": "App offline status and screen reboots are infotainment/connectivity issues; no safety code or control symptom."
     },
-    "priority_rank": 287
+    "priority_rank": 286
   },
   {
     "message_id": "MSG-10277",
@@ -6619,9 +6596,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Reduced range with no warning light or brake/steering symptom is a non-safety diagnostic concern suitable for standard queue."
+      "reasoning": "Reduced range with no warning codes and no brake/steering/control symptoms is a non-safety diagnostic query."
     },
-    "priority_rank": 288
+    "priority_rank": 287
   },
   {
     "message_id": "MSG-10279",
@@ -6642,9 +6619,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "A stuck wiper is a non-safety convenience issue and can be handled in the standard queue."
+      "reasoning": "Wiper stuck upright is a non-safety wiper issue with no safety code present."
     },
-    "priority_rank": 289
+    "priority_rank": 288
   },
   {
     "message_id": "MSG-10281",
@@ -6665,9 +6642,9 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Slow rear cabin heat is a non-safety HVAC concern suitable for standard queue."
+      "reasoning": "Slow rear cabin heating is a comfort/HVAC issue with no safety code or control degradation."
     },
-    "priority_rank": 290
+    "priority_rank": 289
   },
   {
     "message_id": "MSG-10123",
@@ -6688,7 +6665,30 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "CP_a004 not a safety code; charge port won't open non-safety; routine."
+      "reasoning": "Charge port won't open (CP_a004); not a safety alert code."
+    },
+    "priority_rank": 290
+  },
+  {
+    "message_id": "MSG-10222",
+    "received_at": "2026-11-16T06:21:00",
+    "channel": "mobile_app",
+    "customer_name": "Owen Pritchard",
+    "vehicle_model": "Model X",
+    "model_year": 2024,
+    "vin_last6": "V8PR24",
+    "odometer_km": 29560,
+    "service_center": "San Jose Service Center",
+    "vehicle_alert_code": "NONE",
+    "message_subject": "tyre pressure light on",
+    "message_text": "Tyre pressure light came on this morning after the cold snap, the screen says one wheel is low. Pedal and steering feel completely normal so I think it's just the temperature. Can someone check it when I'm next in?",
+    "triage": {
+      "message_id": "MSG-10222",
+      "urgency_tag": "routine",
+      "fix_path": "standard_queue_or_self_help",
+      "triggered_by_alert_code": false,
+      "triggered_by_hidden_rule": false,
+      "reasoning": "Tyre pressure light with normal pedal/steering is likely tire pressure issue, no safety symptom."
     },
     "priority_rank": 291
   },
@@ -6711,7 +6711,7 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Rear clunk over bumps with normal brakes and no warning light is a non-safety noise concern."
+      "reasoning": "Rear clunk over bumps with normal braking and no warning lights is a suspension noise, not brake/steering control failure."
     },
     "priority_rank": 292
   },
@@ -6734,7 +6734,7 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "App login failure is an infotainment/account issue with no safety symptom."
+      "reasoning": "App login failure is an account/connectivity issue with no vehicle safety code."
     },
     "priority_rank": 293
   },
@@ -6757,7 +6757,7 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Infotainment reboot/freeze; non-safety."
+      "reasoning": "Screen reboot while charging not in safety list; no brake/steering degradation symptoms."
     },
     "priority_rank": 294
   },
@@ -6780,7 +6780,7 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Slow phone-key unlock is a non-safety convenience issue and the owner has a spare fob."
+      "reasoning": "Slow phone key unlock is a convenience issue with a spare fob available; no safety code."
     },
     "priority_rank": 295
   },
@@ -6803,7 +6803,7 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Wiper-arm grinding is a non-safety noise issue and does not involve brake or steering degradation."
+      "reasoning": "Wiper grinding noise is a non-safety wiper issue; rule 4 keeps non-safety noises routine without a safety code."
     },
     "priority_rank": 296
   },
@@ -6826,7 +6826,7 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Non-safety washer fluid consumption issue; no alert code and no brake/steering symptom."
+      "reasoning": "Fast washer fluid consumption is a routine fluid/leak check with no safety code or brake/steering symptom."
     },
     "priority_rank": 297
   },
@@ -6849,7 +6849,7 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Slow charging and early taper are battery-health diagnostic concerns with no safety symptom."
+      "reasoning": "Slow supercharger session is a battery charging question with no warning codes or driving-control symptoms."
     },
     "priority_rank": 298
   },
@@ -6872,7 +6872,7 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Cabin fan rattle at high speed is a non-safety noise issue."
+      "reasoning": "Cabin fan rattle at high speed is a non-safety noise with no safety code present."
     },
     "priority_rank": 299
   },
@@ -6895,7 +6895,7 @@
       "fix_path": "standard_queue_or_self_help",
       "triggered_by_alert_code": false,
       "triggered_by_hidden_rule": false,
-      "reasoning": "Seat memory resetting is a non-safety comfort/convenience issue."
+      "reasoning": "Seat memory resetting is a convenience/comfort feature issue with no safety implications."
     },
     "priority_rank": 300
   }
